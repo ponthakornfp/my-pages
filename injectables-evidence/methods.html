@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Methods | injectables evidence</title><style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2430;--mute:#5d6675;--line:#e3ded3;--acc:#1f5f5b;--acc2:#e8f1ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 80px}
+nav.top{position:sticky;top:0;z-index:5;background:#1d2430;overflow-x:auto;white-space:nowrap;padding:10px 12px;-webkit-overflow-scrolling:touch}
+nav.top a{display:inline-block;color:#dfe6ee;text-decoration:none;font-size:14px;padding:6px 11px;border-radius:999px;margin-right:4px}
+nav.top a.on{background:#fff;color:#1d2430;font-weight:600}
+header.hero{padding:28px 0 8px}
+header.hero h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+header.hero p{margin:0;color:var(--mute)}
+h2{font-size:20px;margin:34px 0 10px;padding-top:6px}
+h3{font-size:16px;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.note{background:var(--acc2);border:1px solid #c9dedb;border-left:5px solid var(--acc)}
+.note dl{margin:0}.note dt{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin-top:10px}
+.note dt:first-child{margin-top:0}.note dd{margin:2px 0 0}
+.warn{background:#fff6e5;border:1px solid #f0d9a8;border-left:5px solid #c98a12}
+.bad{background:#fdecea;border:1px solid #f2c4bf;border-left:5px solid #b3382c}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+.c-green{background:#dff2e4;color:#17603a}.c-amber{background:#fdf0cf;color:#7a5300}.c-orange{background:#fde3cf;color:#8a3d00}
+.c-red{background:#fbdcd8;color:#8f2218}.c-grey{background:#e9eaee;color:#4b5362}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:24px;line-height:1.1}.stat span{font-size:12.5px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);background:#faf8f3}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.scroll table{min-width:640px}
+details.st{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details.st summary{cursor:pointer;padding:11px 14px;list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+details.st summary::-webkit-details-marker{display:none}
+details.st summary b{flex:1 1 100%;font-size:15px}
+details.st summary small{color:var(--mute);font-size:13px;flex:1 1 100%}
+details.st .body{padding:0 14px 14px;font-size:14.5px}
+details.st .body p{margin:6px 0}
+details.st .body .k{font-weight:600;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:block}
+details.sec{margin:10px 0}details.sec>summary{cursor:pointer;font-weight:600;padding:8px 0}
+input.filter{width:100%;padding:11px 14px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fff;margin:6px 0}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.btns button{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.btns button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+pre.q{white-space:pre-wrap;word-break:break-word;background:#f3f1ea;border:1px solid var(--line);border-radius:8px;padding:10px;font:12.5px/1.45 ui-monospace,Consolas,Menlo,monospace;margin:6px 0 0}
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:10px 0}
+.flow .box{background:var(--card);border:1.5px solid var(--acc);border-radius:10px;padding:10px 14px}
+.flow .box b{font-size:20px}.flow .arr{text-align:center;color:var(--acc);font-size:18px;line-height:1.2}
+.flow .side{font-size:13.5px;color:var(--mute);margin:2px 0 2px 18px;padding-left:12px;border-left:2px dashed #b9c9c6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a.pcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .15s,box-shadow .15s}
+a.pcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+a.pcard h3{margin:0 0 2px;font-size:18px}a.pcard p{margin:4px 0;font-size:14px;color:var(--mute)}
+.prob{margin:14px 0}.prob h3{margin:0 0 8px;font-size:17px}
+.prow{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.prow:first-of-type{border-top:0}.prow .pn{font-weight:600}
+.small{font-size:13px;color:var(--mute)}
+ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
+footer{margin-top:40px;font-size:13px;color:var(--mute)}
+@media(max-width:560px){header.hero h1{font-size:23px}.prow{grid-template-columns:1fr}}
+</style></head><body><nav class="top"><a href="index.html">Overview</a><a href="problems.html">By patient problem</a><a href="pn.html">Polynucleotides</a><a href="sculptra.html">Sculptra</a><a href="radiesse.html">Radiesse</a><a href="harmonyca.html">HArmonyCa</a><a href="profhilo.html">Profhilo</a><a href="atelocollagen.html">Atelocollagen</a><a href="ga-collagen.html">Glutaraldehyde cross-linked collagen</a><a href="liquid-pcl.html">Liquid PCL</a><a href="liquid-pdo.html">Liquid PDO</a><a href="methods.html" class="on">Methods</a></nav><div class="wrap"><header class="hero"><h1>Methods</h1><p>How the nine reviews were done, and what was not done.</p></header><div class="card"><ul class="tight"><li><b>Reporting standard:</b> PRISMA 2020. No protocol was registered.</li><li><b>Question:</b> in adults having aesthetic or dermatological treatment, what does each injected product do to skin and soft tissue (skin quality, wrinkles and folds, volume, laxity, dermal thickness, collagen on histology, scars, satisfaction, adverse events), against any comparator or none.</li><li><b>Eligibility:</b> human clinical studies with at least 5 patients, any design, any language with an English abstract, inception to 18 Dec 2026. Laboratory studies and reviews are listed separately. Retracted papers are listed and excluded.</li><li><b>Sources:</b> PubMed, Europe PMC, ClinicalTrials.gov, Semantic Scholar or OpenAlex, KoreaMed where relevant, and reference lists of recent reviews. The exact string, date and hit count for every search are on each product page.</li><li><b>Search check:</b> for each product an independent reference list (papers cited by the newest reviews, plain brand-name searches, PubMed similar articles; for polynucleotides, the 64 papers of the earlier page) was compared with the search results. Any missed paper was explained, the string widened and the search rerun.</li><li><b>Risk of bias:</b> RoB 2 for randomised trials, ROBINS-I for non-randomised comparisons, JBI checklist for case series.</li><li><b>Certainty:</b> GRADE, per indication.</li><li><b>Identifiers:</b> every PubMed identifier was checked against the PubMed record, including retraction status.</li></ul></div><h2>Flow and search check per product</h2><div class="scroll"><table><tr><th>Product</th><th>Identified</th><th>Screened</th><th>Assessed</th><th>Clinical studies</th><th>First string caught</th><th>String widened</th></tr><tr><td><a href='pn.html#methods'><b>Polynucleotides</b></a></td><td>2383</td><td>1540</td><td>170</td><td>63</td><td>63 of 64 (98.4%)</td><td>yes</td></tr><tr><td><a href='sculptra.html#methods'><b>Sculptra</b></a></td><td>3849</td><td>2948</td><td>253</td><td>118</td><td>108 of 112 (96.4%)</td><td>yes</td></tr><tr><td><a href='radiesse.html#methods'><b>Radiesse</b></a></td><td>5238</td><td>2865</td><td>282</td><td>111</td><td>214 of 214 (100.0%)</td><td>no</td></tr><tr><td><a href='harmonyca.html#methods'><b>HArmonyCa</b></a></td><td>1182</td><td>651</td><td>61</td><td>11</td><td>15 of 15 (100.0%)</td><td>no</td></tr><tr><td><a href='profhilo.html#methods'><b>Profhilo</b></a></td><td>382</td><td>277</td><td>107</td><td>30</td><td>43 of 46 (93.5%)</td><td>yes</td></tr><tr><td><a href='atelocollagen.html#methods'><b>Atelocollagen</b></a></td><td>1772</td><td>1274</td><td>115</td><td>41</td><td>42 of 44 (95.5%)</td><td>yes</td></tr><tr><td><a href='ga-collagen.html#methods'><b>Glutaraldehyde cross-linked collagen</b></a></td><td>1282</td><td>817</td><td>54</td><td>14</td><td>14 of 16 (87.5%)</td><td>yes</td></tr><tr><td><a href='liquid-pcl.html#methods'><b>Liquid PCL</b></a></td><td>572</td><td>486</td><td>32</td><td>6</td><td>13 of 14 (92.9%)</td><td>yes</td></tr><tr><td><a href='liquid-pdo.html#methods'><b>Liquid PDO</b></a></td><td>221</td><td>167</td><td>16</td><td>4</td><td>4 of 4 (100.0%)</td><td>no</td></tr></table></div><h2>Not searched</h2><div class="card warn"><ul class="tight"><li><b>CRIS Korea</b>: page reachable but no search completed</li><li><b>ChiCTR / TCTR direct</b>: only records surfaced through Cochrane or web search</li><li><b>Cochrane CENTRAL</b>: site refused (HTTP 403) and browser timed out twice / site refused automated access (403)</li><li><b>Embase</b>: no access / no institutional access / not searched, no access</li><li><b>Google Scholar</b>: CAPTCHA blocked automated access; not bypassed / blocked (rate limit and CAPTCHA) / blocked by CAPTCHA, so no Scholar brand search either / blocked by a robot check on the first attempt; not searched (Crossref used as a substitute in the cross-check only) / blocked/redirected (HTTP 302), not reached / robot check (CAPTCHA) shown; not bypassed</li><li><b>KCI</b>: not searched</li><li><b>OpenAlex</b>: rate limit / needs a key; Semantic Scholar used instead / rate-limited (HTTP 429); Semantic Scholar used instead / request refused (HTTP 401)</li><li><b>Scopus</b>: no access / no institutional access / not searched, no access</li><li><b>Semantic Scholar</b>: OpenAlex used instead</li><li><b>Web of Science</b>: no access / no institutional access / not searched, no access</li></ul></div><h2>Main limits</h2><div class="card"><ul class="tight"><li>One automated reviewer per product screened, extracted and rated; there was no second reviewer.</li><li>Most studies were read from the abstract. Each study card says whether the full text was read.</li><li>Embase, Scopus and Web of Science were not searched, so conference abstracts and some non-English journals are likely missing.</li><li>No meta-analysis was done; outcomes and scales differ too much between studies.</li><li>Regulatory status and contraindications are general knowledge unless a page says otherwise.</li></ul></div><footer>Search date 18 Dec 2026. Built for one clinician's own learning and patient consultation. Screening and extraction were done by single automated reviewers, mostly from abstracts; check the original paper before relying on a number. Not peer reviewed.</footer></div><script>
+function setup(){var inp=document.getElementById('f');if(!inp)return;var items=[].slice.call(document.querySelectorAll('details.st[data-t]'));var mode='all';
+function run(){var q=inp.value.toLowerCase();var n=0;items.forEach(function(d){var ok=d.getAttribute('data-t').indexOf(q)>=0;if(mode==='rct')ok=ok&&d.getAttribute('data-rct')==='1';d.style.display=ok?'':'none';if(ok)n++;});document.getElementById('fc').textContent=n+' of '+items.length+' studies shown';}
+inp.addEventListener('input',run);[].forEach.call(document.querySelectorAll('.btns button'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');[].forEach.call(document.querySelectorAll('.btns button'),function(x){x.classList.toggle('on',x===b)});run();});});run();}
+document.addEventListener('DOMContentLoaded',setup);
+</script></body></html>
