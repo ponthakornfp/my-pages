@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aesthetic Consult Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: sticky topic bar, one board per topic. A board is one key line plus rows of white picture plates
+   with short captions. The doctor talks; the page shows. Tap any plate to enlarge it. */
+:root{
+  --bg:#f2f5f4; --surface:#ffffff; --ink:#15262b; --muted:#566a6e; --line:#d7e1e0;
+  --accent:#0e6b67; --accent-ink:#ffffff; --accent-soft:#dbeeeb;
+  --s1:#2c6791; --s2:#35775a; --s3:#86652f; --warn:#b3412d; --warn-soft:#fbe9e4;
+  --plate:#ffffff; --plate-ink:#1d2c31; --plate-muted:#5d6f73; --plate-line:#e1e7e6;
+  --font:"Kanit","Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1719; --surface:#172226; --ink:#e7efee; --muted:#9db1b3; --line:#2a3a3f;
+    --accent:#58c2ba; --accent-ink:#06201f; --accent-soft:#143634;
+    --s1:#74b0dc; --s2:#78c29c; --s3:#d3ad68; --warn:#f08c78; --warn-soft:#3a1d17;
+    --plate-line:#2a3a3f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1719; --surface:#172226; --ink:#e7efee; --muted:#9db1b3; --line:#2a3a3f;
+  --accent:#58c2ba; --accent-ink:#06201f; --accent-soft:#143634;
+  --s1:#74b0dc; --s2:#78c29c; --s3:#d3ad68; --warn:#f08c78; --warn-soft:#3a1d17;
+  --plate-line:#2a3a3f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;font-weight:300;line-height:1.5;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3,h4,p,figure,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+b,strong{font-weight:500}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px 0;display:flex;flex-direction:column;gap:8px}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0;flex-wrap:wrap}
+.brand strong{font-weight:600;font-size:1.05rem;letter-spacing:.01em}
+.brand span{color:var(--muted);font-size:.8rem}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--bg);flex:none}
+.lang button{border:0;background:transparent;border-radius:999px;padding:4px 14px;font-weight:500;font-size:.85rem;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.92rem;font-weight:400;white-space:nowrap}
+.tabs button[aria-current="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:500}
+@media (min-width:1100px){.tabs{flex-wrap:wrap;overflow:visible}}
+
+/* board */
+main{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:22px 56px;display:flex;flex-direction:column;gap:30px}
+.bhead{display:flex;flex-direction:column;gap:8px}
+.bhead h1{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:600;line-height:1.15;text-wrap:balance}
+.key{font-size:clamp(1rem,1.9vw,1.2rem);font-weight:400;color:var(--accent);max-width:60ch;text-wrap:balance}
+.sec{display:flex;flex-direction:column;gap:12px}
+.sechead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sechead h2{font-size:1.25rem;font-weight:500}
+.sechead p{color:var(--muted);font-size:.92rem}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
+.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:620px){.g2,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:940px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.grid>.pic{height:100%}
+.pic.narrow{max-width:420px;width:100%}
+.pic.mid{max-width:860px;width:100%}
+
+/* picture card */
+.pic{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.plate{position:relative;background:var(--plate);color:var(--plate-ink);container-type:inline-size;cursor:zoom-in;border:0;padding:0;display:block;width:100%;text-align:left;font-weight:400}
+.plate img,.plate svg{display:block;width:100%;height:auto}
+.plate svg.face{max-height:440px}
+.zoom .plate svg.face{max-height:none}
+.plate .over{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.93);color:#1d2c31;border-radius:999px;padding:.1em .6em;font-size:clamp(10px,4.3cqw,22px);font-weight:500;white-space:nowrap;box-shadow:0 0 0 1px rgba(29,44,49,.14)}
+.pin.l{transform:translate(0,-50%)}
+.pin.r{transform:translate(-100%,-50%)}
+.pin.sm{font-size:clamp(9px,3.2cqw,18px)}
+.npin{position:absolute;transform:translate(-50%,-50%);width:max(18px,5cqw);height:max(18px,5cqw);border-radius:50%;background:var(--pc,#0e6b67);color:#fff;display:grid;place-items:center;font-weight:600;font-size:max(10px,3cqw);line-height:1;box-shadow:0 0 0 max(1.5px,.4cqw) #fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.plate.noz{cursor:default}
+.subh{font-size:1rem;font-weight:500;color:var(--accent)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:.88rem}
+.ctl label,.ctl .lbl{color:var(--muted)}
+.ctl input[type=range]{flex:1 1 140px;min-width:0;accent-color:var(--accent)}
+.ctl output{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right;font-weight:500}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 14px;font-weight:500;min-width:4.6em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--bg)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+.meter{flex:1 1 140px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--warn);border-radius:5px}
+.cap{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--plate-line)}
+.cap h3{font-size:1.02rem;font-weight:500;line-height:1.25}
+.cap h3 small{display:block;font-size:.78rem;font-weight:400;color:var(--muted)}
+.cap p{font-size:.9rem;color:var(--muted)}
+.cap .big{font-size:1.02rem;color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:400;background:var(--accent-soft);color:var(--ink);border:1px solid transparent}
+.chip.line{background:transparent;border-color:var(--line);color:var(--muted)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.88rem;align-items:baseline}
+.kv dt{color:var(--muted);font-size:.78rem}
+.kv dd{margin:0}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:.62em;height:.62em;border-radius:50%;background:var(--line)}
+.dots i.f{background:var(--accent)}
+.dots i.h{background:linear-gradient(90deg,var(--accent) 50%,var(--line) 50%)}
+
+/* notes, steps, timeline */
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:.93rem}
+.note.warn{background:var(--warn-soft);border-color:transparent;color:var(--ink)}
+.note.warn b{color:var(--warn)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.92rem;flex:1 1 200px;min-width:0}
+.fact b{display:block;font-size:1.15rem;font-weight:600;color:var(--accent);line-height:1.2}
+.step{display:flex;flex-direction:column;gap:12px}
+.stephead{display:flex;align-items:center;gap:12px;border-left:5px solid var(--c);background:var(--surface);border-radius:0 var(--r) var(--r) 0;padding:10px 14px;border-block:1px solid var(--line);border-right:1px solid var(--line)}
+.stephead .n{flex:none;width:2em;height:2em;border-radius:50%;background:var(--c);color:var(--surface);display:grid;place-items:center;font-weight:600;font-size:1.05rem}
+.stephead h2{font-size:1.15rem;font-weight:500;line-height:1.2}
+.stephead p{color:var(--muted);font-size:.88rem}
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 6px}
+.tl li{position:relative;padding:22px 8px 0;text-align:center;font-size:.86rem;color:var(--muted);min-width:0}
+.tl li::before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--line)}
+.tl li:first-child::before{left:50%}.tl li:last-child::before{right:50%}
+.tl li::after{content:"";position:absolute;top:0;left:50%;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--surface)}
+.tl li.dim::after{background:var(--muted)}
+.tl b{display:block;color:var(--ink);font-size:.98rem;font-weight:500}
+@media (max-width:640px){
+  .tl{grid-auto-flow:row;padding:6px 14px}
+  .tl li{text-align:left;padding:8px 0 8px 28px}
+  .tl li::before{top:0;bottom:0;left:6px;right:auto;width:3px;height:auto}
+  .tl li:first-child::before{left:6px;top:50%}.tl li:last-child::before{right:auto;bottom:50%}
+  .tl li::after{top:50%;left:0;margin:-7.5px 0 0 0}
+}
+
+/* tables */
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-weight:500;font-size:.82rem;color:var(--muted)}
+td.c,th.c{text-align:center}
+td small,th small{display:block;color:var(--muted);font-size:.78rem;font-weight:300}
+td{min-width:9em}
+.ico{width:30px;height:30px;display:block;margin:0 auto 2px}
+.hit{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.miss{display:inline-block;width:14px;height:2px;background:var(--line);vertical-align:middle}
+.bar{height:14px;border-radius:7px;background:var(--accent);min-width:3px}
+.bar.zero{background:var(--line);width:14px}
+.barcell{min-width:170px}
+.axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.credit{font-size:.7rem;color:var(--muted)}
+/* phone: picture-left cards for the 5-up rows, tables become stacked cards */
+@media (max-width:619px){
+  .g5{grid-template-columns:minmax(0,1fr)}
+  .g5>.pic{flex-direction:row;align-items:stretch}
+  .g5>.pic>.plate{width:40%;flex:none;align-self:flex-start}
+  .g5>.pic>.cap{flex:1;min-width:0;border-top:0;border-left:1px solid var(--plate-line)}
+  .scroll{overflow:visible;background:transparent;border:0;border-radius:0}
+  table,tbody,tr,td{display:block;width:auto}
+  thead{display:none}
+  tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  td{border:0;padding:3px 0;min-width:0;text-align:left}
+  tr:last-child td{border:0}
+  td.c{text-align:left}
+  td:first-child{font-size:1rem;padding-bottom:6px}
+  td[data-label]{display:flow-root;padding-left:7.6rem}
+  td[data-label]::before{content:attr(data-label);float:left;margin-left:-7.6rem;width:7rem;padding-top:.2em;color:var(--muted);font-size:.76rem;line-height:1.25}
+  .barcell{min-width:0}
+  .miss{width:14px}
+}
+footer{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;color:var(--muted);font-size:.78rem}
+
+/* zoom */
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(10,18,20,.86);display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));cursor:zoom-out}
+.zoom .plate{cursor:zoom-out;border-radius:12px;overflow:hidden;max-width:100%}
+.zoom .ztitle{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-weight:500;font-size:1.1rem;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+svg text{font-family:var(--font)}
+@media (prefers-reduced-motion:no-preference){.zoom{animation:fade .15s ease-out}@keyframes fade{from{opacity:0}}}
+
+/* ---------- version 2 additions ---------- */
+a.brand{text-decoration:none;color:inherit}
+.tools{display:flex;gap:8px;align-items:center;flex:none}
+.theme{border:1px solid var(--line);background:var(--bg);border-radius:999px;width:36px;height:32px;display:grid;place-items:center;padding:0;color:var(--muted)}
+.theme svg{width:18px;height:18px;display:block}
+.tabs{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{min-height:36px}
+.tabs button[aria-current="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sechead h2{display:flex;align-items:center;gap:9px}
+.sechead h2::before{content:"";flex:none;width:5px;height:1.05em;border-radius:3px;background:var(--accent)}
+.pic,.fact,.note,.tile{box-shadow:0 1px 2px rgba(21,38,43,.05)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:620px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:940px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;padding:0;text-align:left;display:flex;flex-direction:column;min-width:0;font-weight:300;transition:transform .15s ease,border-color .15s ease}
+.tile:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tile .timg{display:block;position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden;width:100%}
+.tile .timg>img,.tile .timg>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.tile .timg>img.mid{object-position:50% 50%}
+.tile .timg>img.t0{object-position:50% 0}
+.tile .tnum{position:absolute;left:8px;top:8px;min-width:1.9em;height:1.9em;border-radius:999px;background:rgba(255,255,255,.93);color:#1d2c31;display:grid;place-items:center;font-size:.8rem;font-weight:500;box-shadow:0 0 0 1px rgba(29,44,49,.14)}
+.tile .tcap{padding:9px 12px 11px;border-top:1px solid var(--plate-line);display:flex;flex-direction:column;gap:2px}
+.tile .tcap b{font-size:1.02rem;line-height:1.25}
+.tile .tcap span{font-size:.8rem;color:var(--muted);line-height:1.35}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pager button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-size:.92rem;max-width:100%}
+.pager button b{color:var(--accent)}
+.pager .home{margin-inline:auto}
+.ver{margin-top:8px}
+@media (prefers-reduced-motion:no-preference){
+  main>*{animation:rise .28s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}}
+  .a-pulse{animation:apulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes apulse{0%,100%{opacity:.5;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+  .a-flow{animation:aflow 1s linear infinite}
+  @keyframes aflow{to{stroke-dashoffset:-16}}
+  .a-needle{animation:aneedle 4.2s ease-in-out infinite}
+  @keyframes aneedle{0%,12%{transform:translateY(-34px)}32%,84%{transform:translateY(0)}100%{transform:translateY(-34px)}}
+  .a-tipheat{animation:atip 4.2s ease-in-out infinite}
+  @keyframes atip{0%,34%{opacity:0}50%,80%{opacity:1}94%,100%{opacity:0}}
+  .a-wave{animation:awave 2.4s linear infinite}
+  .a-wave.d2{animation-delay:.8s}.a-wave.d3{animation-delay:1.6s}
+  @keyframes awave{0%{opacity:0;transform:translateY(-16px)}25%{opacity:.95}100%{opacity:0;transform:translateY(62px)}}
+}
+.a-flow{stroke-dasharray:5 3}
+@media (max-width:619px){.grid.dgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brandrow">
+      <a class="brand" href="#home" data-go="home"><strong>Consult Atlas</strong><span>หมอเฟิส · Ponthakorn Kaewkanha, MD</span></a>
+      <div class="tools"><button type="button" class="theme" id="theme"></button><div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-th" aria-pressed="true">ไทย</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
+      </div></div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Topics"></nav>
+  </div>
+</header>
+<main id="board"></main>
+<footer id="foot"></footer>
+<div class="zoom" id="zoom" hidden></div>
+<script>
+// ---------- engine ----------
+let LANG = 'th';
+try { const s = localStorage.getItem('consult-lang'); if (s === 'en' || s === 'th') LANG = s; } catch (e) {}
+try { const q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'th') LANG = q; } catch (e) {}
+const T = (th, en) => (LANG === 'th' ? th : en);
+const B = [];
+
+// ---------- helpers ----------
+const chip = (t, tone = '') => `<span class="chip ${tone}">${t}</span>`;
+const chips = (arr, tone = '') => `<div class="chips">${arr.map(t => chip(t, tone)).join('')}</div>`;
+function dots(v) {
+  let h = '';
+  for (let i = 1; i <= 3; i++) h += `<i class="${v >= i ? 'f' : v >= i - 0.5 ? 'h' : ''}"></i>`;
+  return `<span class="dots" role="img" aria-label="${v}/3">${h}</span>`;
+}
+const head = (title, key) => `<div class="bhead"><h1>${title}</h1><p class="key">${key}</p></div>`;
+const sec = (title, sub, body) => `<section class="sec"><div class="sechead"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${body}</section>`;
+// picture card. inner = plate content (img or svg + pins)
+function pic(inner, title, small, body = '', cls = '') {
+  return `<figure class="pic ${cls}"><button type="button" class="plate" data-title="${title.replace(/<[^>]+>/g, '')}">${inner}</button>
+  <figcaption class="cap"><h3>${title}${small ? `<small>${small}</small>` : ''}</h3>${body}</figcaption></figure>`;
+}
+const im = (n) => `<img src="img/${n}" alt="" loading="lazy">`;
+const pin = (x, y, t, cls = '') => `<span class="pin ${cls}" style="left:${x}%;top:${y}%">${t}</span>`;
+const tl = (items) => `<ul class="tl">${items.map(([a, b, dim]) => `<li class="${dim ? 'dim' : ''}"><b>${a}</b>${b}</li>`).join('')}</ul>`;
+const facts = (items) => `<div class="facts">${items.map(([a, b]) => `<div class="fact"><b>${a}</b>${b}</div>`).join('')}</div>`;
+const kv = (rows) => `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+function rng(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+
+// smooth curve chart drawn to one scale. series: [{pts:[[x,y]], color, label, lx, ly}]
+function curve(o) {
+  const W = 560, H = 262, L = 46, R = 16, Tp = 38, Bt = 40;
+  const X = (v) => L + (v - o.x0) / (o.x1 - o.x0) * (W - L - R), Y = (v) => H - Bt - v / 100 * (H - Tp - Bt);
+  const path = (pts) => {
+    const p = pts.map(([x, y]) => [X(x), Y(y)]); let d = `M${p[0][0]} ${p[0][1]}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d;
+  };
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label}"><rect width="${W}" height="${H}" fill="#fff"/>`;
+  [0, 50, 100].forEach(v => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6ecea"/>`; });
+  s += `<text x="${L - 8}" y="${Y(100) + 4}" text-anchor="end" font-size="12" fill="#5d6f73">${o.yTop}</text>`;
+  s += `<text x="${L - 8}" y="${Y(0) + 4}" text-anchor="end" font-size="12" fill="#5d6f73">0</text>`;
+  o.ticks.forEach(([v, t]) => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${Y(0)}" y2="${Y(0) + 5}" stroke="#9aa8ab"/><text x="${X(v)}" y="${Y(0) + 20}" text-anchor="middle" font-size="12" fill="#5d6f73">${t}</text>`; });
+  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle" font-size="12" fill="#5d6f73">${o.xLabel}</text>`;
+  o.series.forEach(se => {
+    s += `<path d="${path(se.pts)}" fill="none" stroke="${se.color}" stroke-width="4" stroke-linecap="round"/>`;
+  });
+  let lx = L;
+  o.series.forEach(se => { s += `<line x1="${lx}" x2="${lx + 24}" y1="14" y2="14" stroke="${se.color}" stroke-width="4" stroke-linecap="round"/><text x="${lx + 32}" y="19" font-size="14" font-weight="500" fill="#1d2c31">${se.label}</text>`; lx += 52 + se.label.length * 8.6; });
+  return s + '</svg>';
+}
+
+// ============================================================ 0. OVERVIEW (version 2)
+function planIcon() {
+  let c = '';
+  for (let r = 0; r < 4; r++) for (let k = 0; k < 7; k++) {
+    const hot = (r === 1 && k > 1 && k < 6) || (r === 2 && k < 2);
+    c += `<rect x="${40 + k * 32}" y="${70 + r * 30}" width="26" height="24" rx="5" fill="${r === 3 && k === 5 ? '#b3412d' : hot ? '#0e6b67' : '#e6ecea'}" opacity="${hot ? .75 : 1}"/>`;
+  }
+  return `<svg viewBox="0 0 300 225" role="img" preserveAspectRatio="xMidYMid slice"><rect width="300" height="225" fill="#fff"/><rect x="26" y="22" width="248" height="182" rx="14" fill="#f7faf9" stroke="#d7e1e0"/><rect x="26" y="22" width="248" height="34" rx="14" fill="#0e6b67"/><rect x="26" y="42" width="248" height="14" fill="#0e6b67"/><circle cx="76" cy="22" r="6" fill="#fff" stroke="#0e6b67" stroke-width="3"/><circle cx="224" cy="22" r="6" fill="#fff" stroke="#0e6b67" stroke-width="3"/>${c}</svg>`;
+}
+B.push({ id: 'home', name: ['ภาพรวม', 'Overview'], render() {
+  const tiles = [
+    ['lift', `<img src="img/skin.jpg" class="t0" alt=""><img src="img/heat1.png" class="t0" alt="">`, T('HIFU · คลื่นวิทยุ · เข็มคลื่นวิทยุ · ไมโครเวฟ', 'HIFU · RF · microneedling RF · microwave')],
+    ['acne', `<img src="img/f_acne2.jpg" alt="">`, T('สิวเกิดอย่างไร และยาแต่ละตัวแก้ตรงไหน', 'How a pimple forms and what each treatment targets')],
+    ['scar', `<img src="img/s_t_rolling.jpg" class="mid" alt="">`, T('ชนิดของหลุม และวิธีรักษาที่ตรงชนิด', 'Scar types and the treatment that fits each')],
+    ['pigment', `<img src="img/f_melasma.jpg" alt="">`, T('ฝ้า กระ กระแดด กระลึก รอยดำ', 'Melasma, freckles, lentigo, Hori’s nevus, PIH')],
+    ['filler', `<img src="img/f_aged.jpg" alt="">`, T('หน้าเปลี่ยนตามวัยอย่างไร เติมตรงไหน', 'How the face ages and where to restore it')],
+    ['botox', `<img src="img/f_lines.jpg" alt="">`, T('ริ้วรอยจากกล้ามเนื้อ และตำแหน่งที่ฉีด', 'Lines from muscle movement and where it is injected')],
+    ['booster', `<img src="img/wh_b2.jpg" class="mid" alt="">`, T('ฟื้นคุณภาพผิวจากในหนังแท้', 'Restoring skin quality from within the dermis')],
+    ['eyes', eyeSvg('pig'), T('4 สาเหตุ รักษาคนละวิธี', 'Four causes, each treated differently')],
+    ['hair', hairCycle(), T('ทำไมต้องทำหลายครั้ง', 'Why several sessions are needed')],
+    ['plan', planIcon(), T('พักฟื้นกี่วัน และนับถอยหลังจากวันงาน', 'Days of downtime and counting back from an event')],
+  ];
+  return head(T('วันนี้คุยเรื่องไหนดี', 'What shall we talk about today?'), T('แตะหัวข้อเพื่อเปิดภาพประกอบ ทุกภาพแตะเพื่อขยายได้', 'Tap a topic to open its pictures. Every picture can be tapped to enlarge.'))
+  + `<div class="tiles">${tiles.map(([id, art, line], i) => { const b = B.find(x => x.id === id); return `<button type="button" class="tile" data-go="${id}"><span class="timg">${art}<span class="tnum">${i + 1}</span></span><span class="tcap"><b>${T(b.name[0], b.name[1])}</b><span>${line}</span></span></button>`; }).join('')}</div>`;
+}});
+
+// ---------- tightening: how each energy is delivered (version 2, animated schematics) ----------
+function dskin() {
+  const r = rng(11); let fat = '';
+  for (let i = 0; i < 46; i++) fat += `<circle cx="${(r() * 300).toFixed(0)}" cy="${(120 + r() * 46).toFixed(0)}" r="${(6 + r() * 5).toFixed(1)}" fill="#f8e2a4" stroke="#e3c377" stroke-width=".8"/>`;
+  const lab = (y, t, f = '#7a5d48') => `<text x="5" y="${y}" font-size="9.5" fill="${f}">${t}</text>`;
+  return `<rect width="300" height="230" fill="#fff"/><rect y="50" width="300" height="64" fill="#f9d5da"/><rect y="112" width="300" height="62" fill="#f6dc98"/>${fat}<rect y="172" width="300" height="10" fill="#e39a8c"/><rect y="182" width="300" height="48" fill="#c9605a"/><rect y="50" width="300" height="9" fill="#f3b7a4" stroke="#d98b7b"/>`
+    + lab(72, T('หนังแท้', 'Dermis')) + lab(126, T('ไขมัน', 'Fat')) + lab(180.5, 'SMAS', '#fff') + lab(200, T('กล้ามเนื้อ', 'Muscle'), '#fff');
+}
+const dlab = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="10.5" font-weight="500" fill="#1d2c31" stroke="#fff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
+const dsvg = (label, inner) => `<svg viewBox="0 0 300 230" role="img" aria-label="${label}">${dskin()}${inner}</svg>`;
+function deliverySec() {
+  const hifu = dsvg('HIFU', `
+    <path d="M100 46L150 177L200 46Z" fill="#2c6791" opacity=".14"/>
+    <g stroke="#2c6791" stroke-width="1.6" class="a-flow"><line x1="106" y1="46" x2="150" y2="177"/><line x1="150" y1="38" x2="150" y2="177"/><line x1="194" y1="46" x2="150" y2="177"/></g>
+    <path d="M92 8H208V46Q150 24 92 46Z" fill="#2c6791"/>
+    <g fill="#e2463f" opacity=".5"><ellipse cx="222" cy="177" rx="6" ry="4.5"/><ellipse cx="244" cy="177" rx="6" ry="4.5"/><ellipse cx="266" cy="177" rx="6" ry="4.5"/><ellipse cx="288" cy="177" rx="6" ry="4.5"/></g>
+    <ellipse class="a-pulse" cx="150" cy="177" rx="10" ry="7" fill="#e2463f"/><ellipse cx="150" cy="177" rx="4" ry="3" fill="#f1d13b"/>
+    <text x="150" y="21" text-anchor="middle" font-size="10.5" font-weight="500" fill="#fff">${T('หัวส่งคลื่นเสียง', 'Ultrasound transducer')}</text>
+    ${dlab(150, 100, T('คลื่นเสียงรวมเข้าหาจุดเดียว', 'Sound waves converge'))}${dlab(240, 162, T('จุดร้อน 60–70°C', 'Heat points 60–70°C'))}`);
+  const mono = dsvg('Monopolar RF', `
+    <ellipse class="a-pulse" cx="150" cy="86" rx="82" ry="25" fill="#f08a2c" opacity=".55"/><ellipse cx="150" cy="84" rx="50" ry="14" fill="#e2463f" opacity=".5"/>
+    <g fill="none" stroke="#35775a" stroke-width="1.6" class="a-flow"><path d="M118 50C108 110 82 170 62 230"/><path d="M140 50C138 120 131 180 126 230"/><path d="M160 50C162 120 169 180 174 230"/><path d="M182 50C192 110 218 170 238 230"/></g>
+    <rect x="98" y="6" width="104" height="36" rx="7" fill="#35775a"/><rect x="98" y="42" width="104" height="8" fill="#74b0dc"/>
+    <text x="150" y="28" text-anchor="middle" font-size="10.5" font-weight="500" fill="#fff">${T('หัวคลื่นวิทยุ', 'RF tip')}</text>
+    ${dlab(208, 49, T('ผิวสัมผัสเย็น', 'Cooled contact'), 'start')}${dlab(150, 90, T('ร้อนเป็นบริเวณกว้าง 55–65°C', 'Wide heat zone 55–65°C'))}${dlab(150, 218, T('กระแสไหลไปยังแผ่นรับที่ลำตัว', 'Current flows to a return pad on the body'))}`);
+  let nd = '', ht = '';
+  for (let i = 0; i < 6; i++) { const x = 110 + i * 16; nd += `<line x1="${x}" y1="20" x2="${x}" y2="94" stroke="#8a8f93" stroke-width="2.4"/><line x1="${x}" y1="94" x2="${x}" y2="102" stroke="#c79a2e" stroke-width="2.4" stroke-linecap="round"/>`; ht += `<ellipse cx="${x}" cy="101" rx="7" ry="9.5" fill="#e2463f" opacity=".75"/><ellipse cx="${x}" cy="101" rx="2.6" ry="4" fill="#f1d13b"/>`; }
+  const mnrf = dsvg('Microneedling RF', `
+    <g class="a-tipheat">${ht}</g><g class="a-needle">${nd}</g>
+    <rect x="94" y="4" width="112" height="32" rx="7" fill="#86652f"/>
+    <text x="150" y="24" text-anchor="middle" font-size="10.5" font-weight="500" fill="#fff">${T('หัวเข็มคลื่นวิทยุ', 'Microneedle tip')}</text>
+    ${dlab(5, 97, T('ร้อนที่ปลายเข็ม', 'Heat at the tips'), 'start')}${dlab(204, 80, T('ก้านเข็มหุ้มฉนวน', 'Insulated shaft'), 'start')}`);
+  const mw = dsvg('Microwave', `
+    <ellipse class="a-pulse" cx="150" cy="143" rx="96" ry="27" fill="#e2463f" opacity=".42"/><ellipse cx="150" cy="143" rx="62" ry="15" fill="#f08a2c" opacity=".6"/>
+    <g fill="none" stroke="#6b4fa3" stroke-width="3" stroke-linecap="round" opacity=".7"><path class="a-wave" d="M108 62Q150 80 192 62"/><path class="a-wave d2" d="M108 62Q150 80 192 62"/><path class="a-wave d3" d="M108 62Q150 80 192 62"/></g>
+    <rect x="92" y="6" width="116" height="36" rx="8" fill="#6b4fa3"/><rect x="92" y="42" width="116" height="8" fill="#74b0dc"/>
+    <text x="150" y="28" text-anchor="middle" font-size="10.5" font-weight="500" fill="#fff">${T('หัวไมโครเวฟ 2.45 GHz', 'Microwave 2.45 GHz')}</text>
+    ${dlab(214, 49, T('ผิวสัมผัสเย็น', 'Cooled contact'), 'start')}${dlab(150, 147, T('ชั้นไขมันรับพลังงานมากที่สุด', 'The fat layer takes up most energy'))}`);
+  const P = (svg, n, s, p, extra) => pic(svg, n, s, `<p>${p}</p>${extra}`);
+  return sec(T('พลังงานส่งลงไปอย่างไร', 'How each energy is delivered'), T('ภาพเคลื่อนไหวจำลอง แตะเพื่อขยาย', 'Animated schematic. Tap to enlarge'), `<div class="grid g4 dgrid">
+    ${P(hifu, 'MFU / HIFU', T('คลื่นเสียงรวมจุด', 'Focused sound waves'), T('หัวเครื่องรวมคลื่นเสียงไปที่จุดเดียวใต้ผิว เหมือนเลนส์รวมแสง จึงร้อนเฉพาะจุดโฟกัส ผิวด้านบนไม่ร้อน', 'The transducer focuses sound waves onto one point under the skin, like a lens focusing light. Only the focal point heats, and the surface is spared.'), chips(['1.5 mm', '3.0 mm', '4.5 mm'], 'line'))}
+    ${P(mono, 'Monopolar RF', T('กระแสไฟฟ้าไหลผ่านผิว', 'Electric current through the skin'), T('กระแสคลื่นวิทยุไหลจากหัวเครื่องผ่านผิวไปยังแผ่นรับที่ลำตัว เนื้อเยื่อต้านกระแสจึงเกิดความร้อนเป็นบริเวณกว้าง หัวเครื่องทำความเย็นให้ผิวด้านบน', 'Radiofrequency current flows from the tip through the skin to a return pad on the body. The tissue resists the current and heats over a wide zone, while the tip cools the surface.'), chips([T('หนังแท้ถึงไขมันชั้นบน', 'Dermis to upper fat')], 'line'))}
+    ${P(mnrf, 'Microneedling RF', T('เข็มนำกระแสลงไปถึงที่', 'Needles carry the current down'), T('เข็มเล็ก ๆ ลงถึงความลึกที่ตั้งไว้ แล้วปล่อยคลื่นวิทยุที่ปลายเข็ม ความร้อนจึงเกิดในหนังแท้โดยตรง', 'Fine needles enter to the set depth and release radiofrequency at their tips, so the heat forms directly in the dermis.'), chips([T('ปรับได้ 0.5–4 mm', 'Adjustable, 0.5–4 mm')], 'line'))}
+    ${P(mw, T('ไมโครเวฟ', 'Microwave'), 'Onda Pro · 2.45 GHz', T('คลื่นไมโครเวฟผ่านผิวลงไป ผู้ผลิตระบุว่าชั้นไขมันดูดซับพลังงานได้มากกว่าผิว หัวเครื่องทำความเย็นให้ผิวด้านบน และเลือกหัวตามความลึก', 'Microwaves pass down through the skin. The maker states that the fat layer absorbs more of the energy than the skin. The handpiece cools the surface and is chosen by depth.'), chips(['Pocket 3 mm', 'Shallow 7 mm', 'Deep 12 mm'], 'line') + chips([T('ตัวเลขจากผู้ผลิต', 'Maker’s figures')]))}
+  </div>`);
+}
+
+// ============================================================ 1. TIGHTENING
+B.push({ id: 'lift', name: ['ยกกระชับ', 'Tightening'], render() {
+  const skin = (heat, pins) => `${im('skin.jpg')}${heat ? `<img class="over" src="img/${heat}" alt="">` : ''}${pins}`;
+  const dev = [
+    { n: 'MFU / HIFU', s: T('อัลตราซาวด์โฟกัส', 'Focused ultrasound'), h: 'heat1.png',
+      pins: pin(34, 22, '1.5 mm') + pin(34, 56, '3.0 mm') + pin(34, 86, '4.5 mm'),
+      depth: '1.5 / 3.0 / 4.5 mm', how: T('จุดร้อนเล็ก 60–70°C เว้นระยะห่างกัน ลงได้ถึงชั้น SMAS', 'Small 60–70°C heat points, spaced apart, reaching down to the SMAS'),
+      fit: T('แก้มห้อย กรอบหน้าไม่ชัด เหนียง', 'Sagging cheeks, soft jawline, double chin'), ex: 'Ultraformer, Ulthera', pain: 2, down: T('ไม่มี อาจตึงหรือบวม 2–3 วัน', 'None. Tightness or swelling for 2–3 days') },
+    { n: 'Monopolar RF', s: T('คลื่นวิทยุขั้วเดียว', 'Radiofrequency'), h: 'heat2.png',
+      pins: pin(64, 76, T('ไม่ถึง SMAS', 'Does not reach SMAS')),
+      depth: T('หนังแท้ถึงไขมันชั้นบน', 'Dermis to upper fat'), how: T('ร้อนเป็นบริเวณกว้างในหนังแท้ ราว 55–65°C หัวเครื่องทำความเย็นให้ผิวด้านบนอยู่ราว 40°C', 'Heats a wide zone of the dermis to about 55–65°C, while the cooled tip keeps the surface at about 40°C'),
+      fit: T('ผิวหย่อนบาง ริ้วรอยเล็ก รอบดวงตา', 'Thin, lax skin, fine lines, eye area'), ex: 'Thermage FLX, Oligio X, XERF', pain: 2, down: T('ไม่มี', 'None') },
+    { n: 'Microneedling RF', s: T('เข็มคลื่นวิทยุ (MNRF)', 'MNRF'), h: 'heat3.png',
+      pins: pin(30, 20, '1 mm') + pin(54, 34, '2 mm') + pin(80, 56, '3 mm') + pin(73, 86, '4 mm'),
+      depth: T('ปรับได้ 0.5–4 mm', 'Adjustable, 0.5–4 mm'), how: T('ร้อนรอบเข็มในหนังแท้ ถ้าเข็มหุ้มฉนวนจะร้อนเฉพาะปลาย ผิวระหว่างเข็มแทบไม่ร้อน', 'Heat forms around the needles in the dermis, or only at the tips if the needles are insulated. The skin between needles barely heats'),
+      fit: T('รูขุมขน หลุมสิว ผิวหย่อนที่ผิวไม่เรียบด้วย', 'Pores, acne scars, lax skin with uneven texture'), ex: 'Morpheus8, Potenza, Sylfirm X', pain: 3, down: T('แดง มีจุดเข็ม 1–3 วัน', 'Redness, needle marks 1–3 days') },
+    { n: 'Fractional pico laser', s: '1064 nm, non-ablative', h: 'heat4.png',
+      pins: pin(50, 25.5, 'LIOB'),
+      depth: T('หนังกำพร้าถึงหนังแท้ส่วนบน', 'Epidermis to upper dermis'), how: T('แรงกระแทกจากแสง เกิดโพรงเล็ก ๆ (LIOB) แทบไม่มีความร้อน', 'A shock wave from the light makes tiny cavities (LIOB), with almost no heat'),
+      fit: T('รูขุมขน ผิวไม่เรียบ รอยสิว ไม่ได้ยกโดยตรง', 'Pores, uneven texture, acne marks. Does not lift directly'), ex: 'PicoPlus, Discovery Pico, Picocare Majesty', pain: 1, down: T('แดง 1 วัน', 'Redness 1 day') },
+  ];
+  const legend = pic(skin('', pin(4, 6, T('หนังกำพร้า', 'Epidermis'), 'l') + pin(4, 22, T('หนังแท้', 'Dermis'), 'l') + pin(4, 56, T('ไขมัน + ผนังพังผืด', 'Fat + fibrous septa'), 'l') + pin(4, 86, 'SMAS', 'l') + pin(4, 96.5, T('กล้ามเนื้อ', 'Muscle'), 'l')),
+    T('ชั้นผิวหน้า', 'Layers of the face'), T('ภาพตัดขวาง ไม่ได้ย่อตามสัดส่วนจริง', 'Cross-section, not to scale'),
+    `<div class="chips">${chip(T('ผิวด้านบน ~40°C', 'Surface ~40°C'), 'line')}${chip(T('ร้อนลึก 55–65°C', 'Deep heat 55–65°C'), 'line')}${chip(T('จุดจับตัว 60–70°C', 'Coagulation 60–70°C'), 'line')}</div>
+     <div style="height:10px;border-radius:5px;background:linear-gradient(90deg,#2f6bd6,#35b6c9,#57c36b,#f1d13b,#f08a2c,#c8202a)"></div>`);
+  const cards = dev.map(d => pic(skin(d.h, d.pins), d.n, d.s,
+    `<p class="big">${d.depth}</p><p>${d.how}</p>` + kv([[T('เหมาะกับ', 'Best for'), d.fit], [T('เครื่อง', 'Devices'), d.ex], [T('เจ็บ', 'Pain'), dots(d.pain)], [T('พักฟื้น', 'Downtime'), d.down]]))).join('');
+  const chart = curve({ label: 'collagen', x0: 0, x1: 14, yTop: T('สูงสุด', 'Peak'), xLabel: T('เดือนหลังทำ', 'Months after treatment'),
+    ticks: [[0, T('วันทำ', 'Day 0')], [1, '1'], [3, '3'], [6, '6'], [12, '12']],
+    series: [{ color: '#0e6b67', label: T('ความกระชับ', 'Firmness'), pts: [[0, 10], [0.4, 22], [1, 45], [2, 82], [3, 100], [6, 92], [9, 68], [12, 40], [14, 26]] }] });
+  return head(T('ยกกระชับด้วยเครื่อง', 'Skin tightening devices'), T('แต่ละเครื่องส่งพลังงานลงคนละชั้น จึงเลือกตามปัญหา ไม่ได้เลือกตามชื่อเครื่อง', 'Each device delivers energy to a different layer, so we choose by the problem, not by the name of the device.'))
+  + sec(T('ความร้อนลงไปที่ชั้นไหน', 'Where the heat goes'), T('แตะรูปเพื่อขยาย', 'Tap a picture to enlarge'), `<div class="grid g5">${legend}${cards}</div>`)
+  + deliverySec()
+  + sec(T('ร่างกายตอบสนองอย่างไร', 'How the body responds'), T('เครื่องอาศัยกระบวนการซ่อมแซมของร่างกาย (Wound healing response)', 'Devices rely on the body\'s own repair process (wound healing response)'), `<div class="grid g3">
+      ${pic(im('wh_t1.jpg'), T('สัปดาห์แรก', 'First week'), T('ระยะอักเสบ · Inflammation', 'Inflammation phase'), `<p>${T('ความร้อนทำให้คอลลาเจนเดิมหดตัวทันที เป็นจุดเล็ก ๆ ที่ควบคุมได้ เม็ดเลือดขาวเข้ามาเก็บกวาดและส่งสัญญาณเรียกการซ่อมแซม', 'Heat shrinks the existing collagen at once, in small controlled spots. White blood cells move in to clear up and signal for repair.')}</p>`)}
+      ${pic(im('wh_t2.jpg'), T('สัปดาห์ที่ 1–6', 'Weeks 1–6'), T('ระยะสร้างเนื้อเยื่อ · Proliferation', 'Proliferation phase'), `<p>${T('ไฟโบรบลาสต์เพิ่มจำนวน สร้างคอลลาเจนใหม่เส้นบาง (ชนิดที่ 3) อีลาสติน และเส้นเลือดฝอยใหม่', 'Fibroblasts multiply and make thin new collagen (type III) and elastin, and new capillaries form.')}</p>`)}
+      ${pic(im('wh_t3.jpg'), T('เดือนที่ 1–6 และต่อเนื่อง', 'Months 1–6 and onwards'), T('ระยะปรับโครงสร้าง · Remodeling', 'Remodelling phase'), `<p>${T('คอลลาเจนใหม่เปลี่ยนเป็นเส้นหนาและแข็งแรง (ชนิดที่ 1) เรียงตัวแน่นขึ้น ผิวจึงกระชับขึ้นเรื่อย ๆ หลังทำไปแล้วหลายเดือน', 'New collagen matures into thick, strong fibres (type I) and packs more tightly, so the skin keeps firming for months after treatment.')}</p>`)}</div>`)
+  + sec(T('เห็นผลเมื่อไหร่', 'When results show'), T('คอลลาเจนใหม่ใช้เวลาสร้าง', 'New collagen takes time to build'), `<div class="grid g2">${pic(chart, T('ผลค่อย ๆ ขึ้น สูงสุดราว 2–3 เดือน', 'Results build slowly and peak at about 2–3 months'), T('ภาพจำลอง ผลจริงต่างกันในแต่ละคน', 'Schematic. Real results vary between people'))}
+    <div class="sec">${facts([[T('2–3 เดือน', '2–3 months'), T('เห็นผลเต็มที่ บางคนดีขึ้นต่อถึง 6 เดือน', 'Full result. Some people keep improving for up to 6 months')], [T('ราว 1 ปี', 'About 1 year'), T('ผลอยู่ได้ จึงมักทำซ้ำปีละครั้ง', 'How long results last, so it is usually repeated once a year')], [T('หย่อนน้อยถึงปานกลาง', 'Mild to moderate laxity'), T('คือกลุ่มที่ได้ผลดี', 'The group that responds well')]])}
+    <div class="note">${T('ถ้าหย่อนมากหรือมีผิวส่วนเกิน การผ่าตัดดึงหน้าได้ผลชัดกว่า เครื่องช่วยชะลอและกระชับ แต่ไม่แทนการผ่าตัด', 'With severe laxity or excess skin, a surgical facelift gives a clearer result. Devices slow sagging and tighten the skin, but they do not replace surgery.')}</div></div></div>`);
+}});
+
+// ============================================================ 2. ACNE
+function follicle(st) {
+  const bump = [0, 3, 2, 7, 11][st], sy = 44 - bump * 2.2, ey = 60 - bump * 1.6;
+  const r = rng(7 + st); let fat = '';
+  for (let i = 0; i < 26; i++) fat += `<circle cx="${(r() * 200).toFixed(0)}" cy="${(196 + r() * 22).toFixed(0)}" r="${(6 + r() * 5).toFixed(1)}" fill="#f8e2a4" stroke="#e3c377" stroke-width=".8"/>`;
+  const g = [1, 1.15, 1.15, 1.25, 1.25][st];
+  const gland = `<g transform="translate(118 116) scale(${g})"><path d="M-3-8Q-10-14-12-22" stroke="#d9b85e" stroke-width="5" fill="none"/><circle cx="4" cy="-4" r="10" fill="#f7e6ac" stroke="#d9b85e"/><circle cx="13" cy="9" r="9" fill="#f7e6ac" stroke="#d9b85e"/><circle cx="-1" cy="11" r="9" fill="#f7e6ac" stroke="#d9b85e"/></g>`;
+  let halo = '', body = '', top = '';
+  const canal = `<path d="M93 ${ey - 8}C95 84 94 122 92 148Q100 170 108 148C106 122 105 84 107 ${ey - 8}Z" fill="#f8c9bb" stroke="#d98b7b"/>`;
+  const hair = `<path d="M100 160L100 ${sy - 16}" stroke="#5a4338" stroke-width="2.2" stroke-linecap="round"/>`;
+  if (st === 0) body = canal + `<path d="M98 ${ey - 8}L98 150h4L102 ${ey - 8}Z" fill="#fff6ef"/>` + hair + `<circle cx="104" cy="${sy - 3}" r="1.8" fill="#f1d77a"/><circle cx="96" cy="${sy - 5}" r="1.4" fill="#f1d77a"/>`;
+  if (st === 1) body = canal + `<ellipse cx="100" cy="92" rx="15" ry="25" fill="#f4ecc9" stroke="#d98b7b"/>` , top = `<path d="M88 ${sy + 7}Q100 ${sy + 1} 112 ${sy + 7}" stroke="#f3b7a4" stroke-width="7" fill="none"/>`;
+  if (st === 2) body = canal + `<ellipse cx="100" cy="90" rx="15" ry="27" fill="#f1e6bd" stroke="#d98b7b"/>`, top = `<ellipse cx="100" cy="${sy + 8}" rx="8" ry="6" fill="#3d3029"/>`;
+  if (st === 3) {
+    halo = `<circle cx="100" cy="92" r="52" fill="url(#inf${st})"/>`;
+    body = canal + `<ellipse cx="100" cy="88" rx="19" ry="30" fill="#fdf3b0" stroke="#c9605a" stroke-width="1.5"/>` + [[94, 80], [106, 92], [98, 104], [104, 74], [95, 96]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="6" height="2.6" rx="1.3" fill="#7b4fa3" transform="rotate(${i * 40} ${x} ${y})"/>`).join('');
+    top = `<ellipse cx="100" cy="${sy + 7}" rx="9" ry="5" fill="#fbf0a0" stroke="#d9c88a"/>`;
+  }
+  if (st === 4) {
+    halo = `<circle cx="100" cy="112" r="78" fill="url(#inf${st})"/>`;
+    body = `<path d="M72 96Q66 70 92 62Q118 54 130 80Q142 104 128 132Q112 158 88 148Q64 134 72 96Z" fill="#f4a39a" stroke="#b83a3a" stroke-width="1.6" stroke-dasharray="6 5"/>` + [[90, 90], [108, 84], [100, 110], [116, 112], [86, 122], [104, 134], [118, 96]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="6" height="2.6" rx="1.3" fill="#7b4fa3" transform="rotate(${i * 50} ${x} ${y})"/>`).join('') + `<circle cx="98" cy="98" r="5" fill="#fdf3b0"/><circle cx="110" cy="122" r="4" fill="#fdf3b0"/>`;
+  }
+  return `<svg viewBox="0 0 200 220" role="img"><defs><radialGradient id="inf${st}"><stop offset="0" stop-color="#e2463f" stop-opacity=".75"/><stop offset="1" stop-color="#e2463f" stop-opacity="0"/></radialGradient></defs>
+  <rect width="200" height="220" fill="#fff"/><path d="M0 44L50 44Q100 ${sy} 150 44L200 44V192H0Z" fill="#f9d5da"/><rect y="188" width="200" height="32" fill="#f6dc98"/>${fat}
+  ${halo}${gland}${body}
+  <path d="M0 44L50 44Q100 ${sy} 150 44L200 44V60L150 60Q100 ${ey} 50 60L0 60Z" fill="#f3b7a4" stroke="#d98b7b"/>
+  ${st === 0 || st === 2 || st === 3 ? `<path d="M93 ${ey}L94 ${sy + 3}h12L107 ${ey}Z" fill="${st === 0 ? '#fff6ef' : st === 2 ? '#3d3029' : '#fbf0a0'}"/>` : ''}${st === 0 ? hair : ''}${top}</svg>`;
+}
+const ICON = {
+  oil: `<svg class="ico" viewBox="0 0 30 30"><path d="M15 3C10 11 7 15 7 19a8 8 0 0 0 16 0c0-4-3-8-8-16Z" fill="#f1d77a" stroke="#b8962e" stroke-width="1.5"/></svg>`,
+  plug: `<svg class="ico" viewBox="0 0 30 30"><path d="M3 9h8v14a4 4 0 0 0 8 0V9h8" fill="none" stroke="#d98b7b" stroke-width="3"/><rect x="11" y="6" width="8" height="12" rx="3" fill="#8a7466"/></svg>`,
+  bug: `<svg class="ico" viewBox="0 0 30 30"><rect x="5" y="7" width="14" height="6" rx="3" fill="#7b4fa3" transform="rotate(20 12 10)"/><rect x="12" y="17" width="14" height="6" rx="3" fill="#7b4fa3" transform="rotate(-25 19 20)"/></svg>`,
+  fire: `<svg class="ico" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="#e2463f" opacity=".25"/><circle cx="15" cy="15" r="7" fill="#e2463f" opacity=".5"/><circle cx="15" cy="15" r="3.5" fill="#c8202a"/></svg>`,
+};
+B.push({ id: 'acne', name: ['สิว', 'Acne'], render() {
+  const st = [
+    [T('รูขุมขนปกติ', 'Normal pore'), T('น้ำมันไหลออกได้', 'Oil flows out')],
+    [T('สิวอุดตันหัวปิด', 'Whitehead'), T('ไขมันและเซลล์ผิวอุดอยู่ข้างใน', 'Oil and skin cells are trapped inside')],
+    [T('สิวหัวดำ', 'Blackhead'), T('ปากรูเปิด หัวสิวโดนอากาศจึงคล้ำ', 'Open pore. The plug darkens in air')],
+    [T('สิวอักเสบ ตุ่มแดง ตุ่มหนอง', 'Inflamed acne: red bumps, pustules'), T('เชื้อ C. acnes เพิ่มจำนวน เกิดการอักเสบ', 'C. acnes bacteria multiply and cause inflammation')],
+    [T('สิวหัวช้าง', 'Nodule / cyst'), T('ผนังรูขุมขนแตก อักเสบลึก เสี่ยงหลุมสิว', 'The pore wall ruptures. Deep inflammation, risk of scarring')],
+  ];
+  const hit = '<span class="hit"></span>', miss = '<span class="miss"></span>';
+  const rows = [
+    [T('ยาทาเรตินอยด์', 'Topical retinoid'), 'Adapalene, Tretinoin', [0, 1, 0, 1]],
+    ['Benzoyl peroxide', T('ทาหรือล้างออก', 'Leave-on or wash-off'), [0, 1, 1, 0]],
+    [T('ยาปฏิชีวนะ ทาหรือกิน', 'Antibiotic, topical or oral'), T('ใช้คู่ Benzoyl peroxide กินไม่เกิน 3–4 เดือน', 'Used with benzoyl peroxide. Oral for 3–4 months at most'), [0, 0, 1, 1]],
+    [T('ยาปรับฮอร์โมน (ผู้หญิง)', 'Hormonal therapy (women)'), T('ยาคุมกำเนิดบางชนิด Spironolactone', 'Some contraceptive pills, spironolactone'), [1, 0, 0, 0]],
+    ['Isotretinoin', T('ยากิน สำหรับสิวรุนแรงหรือดื้อยา', 'Oral, for severe or treatment-resistant acne'), [1, 1, 1, 1]],
+    [T('เลเซอร์ 1726 nm', '1726 nm laser'), 'AviClear, Accure', [1, 0, 0, 0]],
+  ];
+  const table = `<div class="scroll"><table><thead><tr><th>${T('ยา', 'Treatment')}</th>
+    <th class="c">${ICON.oil}${T('น้ำมันมาก', 'Excess oil')}</th><th class="c">${ICON.plug}${T('รูขุมขนอุดตัน', 'Clogged pores')}</th><th class="c">${ICON.bug}${T('เชื้อ C. acnes', 'C. acnes')}</th><th class="c">${ICON.fire}${T('การอักเสบ', 'Inflammation')}</th></tr></thead><tbody>
+    ${rows.map(([a, b, h]) => `<tr><td>${a}<small>${b}</small></td>${h.map(v => `<td class="c">${v ? hit : miss}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const sev = [
+    [T('เล็กน้อย', 'Mild'), T('สิวอุดตันเป็นหลัก ตุ่มแดงไม่กี่เม็ด', 'Mostly blackheads and whiteheads, a few red bumps'), [T('ยาทาเรตินอยด์', 'Topical retinoid'), 'Benzoyl peroxide']],
+    [T('ปานกลาง', 'Moderate'), T('ตุ่มแดง ตุ่มหนองหลายเม็ด', 'Many red bumps and pustules'), [T('ยาทาชุดเดิม', 'Same topical treatments'), T('เพิ่มยากินปฏิชีวนะ หรือยาปรับฮอร์โมน', 'Add an oral antibiotic or hormonal therapy')]],
+    [T('รุนแรง', 'Severe'), T('สิวหัวช้าง หรือเริ่มมีหลุมสิว', 'Nodules or cysts, or early scarring'), ['Isotretinoin', T('ฉีดสิวเม็ดใหญ่', 'Steroid injection for large nodules')]],
+  ];
+  return head(T('สิว', 'Acne'), T('สิวเกิดจาก 4 ปัจจัยพร้อมกัน ยาจึงต้องใช้ร่วมกัน และต้องใช้ต่อเนื่อง 8–12 สัปดาห์ถึงจะเห็นผลชัด', 'Acne comes from four factors acting together, so treatments are combined and need 8–12 weeks of continuous use before a clear result shows.'))
+  + sec(T('สิวเกิดขึ้นอย่างไร', 'How a pimple forms'), '', `<div class="grid g5">${st.map(([a, b], i) => pic(follicle(i), a, '', `<p>${b}</p>`)).join('')}</div>`)
+  + sec(T('ยาแต่ละตัวแก้ที่ปัจจัยไหน', 'What each treatment targets'), T('จุดเขียวคือปัจจัยที่ยาตัวนั้นออกฤทธิ์', 'A green dot marks the factor that treatment acts on'), table)
+  + sec(T('เลือกยาตามความรุนแรง', 'Treatment by severity'), '', `<div class="grid g3">${sev.map(([a, b, c], i) => pic(im('f_acne' + (i + 1) + '.jpg'), a, b, chips(c))).join('')}</div>`)
+  + sec(T('ขนาดและวิธีใช้ยาแต่ละตัว', 'Dose and use of each medicine'), T('ขนาดที่ใช้ทั่วไป แพทย์ปรับตามแต่ละคน', 'Usual doses. The doctor adjusts them for each person'), acneDose())
+  + sec(T('เลเซอร์ต่อมไขมัน 1726 nm', '1726 nm oil-gland laser'), 'AviClear, Accure', acneLaser())
+  + sec(T('ใช้เวลาเท่าไหร่', 'How long it takes'), '', tl([
+      [T('เริ่มยา', 'Start'), T('ทาทั่วบริเวณที่เป็นสิว ไม่แต้มเฉพาะเม็ด', 'Apply over the whole area with acne, not just on single spots')],
+      [T('สัปดาห์ 2–4', 'Weeks 2–4'), T('ผิวอาจแห้ง ลอก หรือสิวเห่อชั่วคราว', 'Dryness, peeling or a brief flare can happen'), 1],
+      [T('สัปดาห์ 8–12', 'Weeks 8–12'), T('ประเมินผล ปรับยาถ้ายังไม่ดีขึ้น', 'Review. Treatment is adjusted if there is no improvement')],
+      [T('หลังสิวยุบ', 'After clearing'), T('ทายาเรตินอยด์ต่อเพื่อกันสิวกลับ', 'Keep using the retinoid to stop acne returning')]]))
+  + sec(T('ที่คลินิกช่วยอะไรได้', 'What the clinic can add'), T('เสริมยา ไม่ได้แทนยา', 'Adds to medication, does not replace it'), `<div class="grid g2">
+      <div class="sec">${facts([[T('กดสิว', 'Extraction'), T('เอาหัวสิวอุดตันออกอย่างสะอาด', 'Removes blackheads and whiteheads cleanly')], [T('ฉีดสิว', 'Steroid injection'), T('สิวเม็ดใหญ่ยุบใน 2–3 วัน', 'Large nodules flatten in 2–3 days')], [T('ลอกผิวด้วยกรด', 'Chemical peel'), T('ลดสิวอุดตันและรอยดำ', 'Fewer blackheads, whiteheads and dark marks')], [T('แสงและเลเซอร์', 'Light and laser'), T('ลดการอักเสบและรอยแดง', 'Reduces inflammation and red marks')]])}
+        <div class="note warn"><b>Isotretinoin</b> ${T('ห้ามตั้งครรภ์ระหว่างกินยาและหลังหยุดยาอย่างน้อย 1 เดือน ต้องคุมกำเนิดและติดตามกับแพทย์', 'Do not become pregnant during treatment or for at least 1 month after stopping. Contraception and follow-up with the doctor are required.')}</div></div>
+      ${pic(im('s_b_form.jpg'), T('อย่าบีบหรือแกะสิว', 'Do not squeeze or pick'), T('สิวอักเสบลึกทำลายคอลลาเจน เมื่อหายจึงยุบเป็นหลุม', 'Deep inflamed acne destroys collagen, so it heals as a pitted scar'), `<p>${T('รักษาสิวให้เร็วคือวิธีกันหลุมสิวที่ดีที่สุด', 'Treating acne early is the best way to prevent scars.')}</p>`)}</div>`);
+}});
+
+// ============================================================ 3. ACNE SCARS
+B.push({ id: 'scar', name: ['หลุมสิว', 'Acne scars'], render() {
+  const types = [
+    ['s_t_icepick.jpg', T('หลุมสิวชนิดไอซ์พิก', 'Ice pick scar'), 'Ice pick', T('ปากแคบ ลึกเป็นรูปตัว V', 'Narrow opening, deep V shape'), ['TCA CROSS', 'Punch excision']],
+    ['s_t_boxcar.jpg', T('หลุมสิวชนิดบ็อกซ์คาร์', 'Boxcar scar'), 'Boxcar', T('ขอบชัด ก้นแบน', 'Sharp edges, flat base'), ['Fractional laser', 'MNRF', 'TCA']],
+    ['s_t_rolling.jpg', T('หลุมสิวชนิดโรลลิ่ง', 'Rolling scar'), 'Rolling', T('ผิวเป็นคลื่น มีพังผืดดึงรั้งข้างใต้', 'Wavy surface, pulled down by fibrous bands'), ['Subcision', 'Spacer', 'MNRF']],
+    ['s_t_raised.jpg', T('แผลเป็นนูนเกิน / คีลอยด์', 'Hypertrophic scar / keloid'), 'Hypertrophic, Keloid', T('คอลลาเจนสร้างมากเกิน', 'Too much collagen'), [T('ฉีดยาสเตียรอยด์', 'Steroid injection')]],
+  ];
+  const step = (n, c, title, sub, body) => `<section class="step" style="--c:var(--s${c})"><div class="stephead"><span class="n">${n}</span><div><h2>${title}</h2><p>${sub}</p></div></div>${body}</section>`;
+  const fit = (a) => chips(a, 'line');
+  return head(T('หลุมสิว', 'Acne scars'), T('หลุมสิวรักษายาก ใช้เวลา และมีค่าใช้จ่ายพอสมควร คนส่วนใหญ่ต้องทำครบ 3 ขั้น เรียงจากชั้นลึกขึ้นมาชั้นบน', 'Acne scars are hard to treat, take time and cost a fair amount. Most people need all three steps, working from the deep layer up to the surface.'))
+  + sec(T('ชนิดของหลุมสิว', 'Scar types'), T('รูปร่างใต้ผิวบอกว่าวิธีไหนจะได้ผล', 'The shape under the skin decides what works'), `<div class="grid g4">${types.map(([f, a, s, d, tr]) => pic(im(f), a, LANG === 'th' ? s : '', `<p>${d}</p>${chips(tr)}`)).join('')}</div>`)
+  + step(1, 1, T('ตัดพังผืด + ใส่ Spacer', 'Release the fibrous bands + spacer'), T('ปลดสิ่งที่ดึงหลุมลงไป แล้วกันไม่ให้กลับมาติด', 'Free what pulls the scar down, then stop it reattaching'), `<div class="grid g2">
+      ${pic(im('s_m_subcision.jpg') + pin(3, 62, T('เข็มตัดขนานกับผิว', 'Needle cuts parallel to the skin'), 'l sm'), T('ตัดพังผืดใต้หลุม', 'Subcision'), LANG === 'th' ? 'Subcision' : '', fit(['Rolling', 'Boxcar']))}
+      ${pic(im('s_m_spacer.jpg') + pin(52, 57, 'Spacer'), T('ฉีด Spacer ใต้หลุม', 'Spacer under the scar'), T('สารกระตุ้นคอลลาเจนหรือฟิลเลอร์ ในชั้นรอยต่อหนังแท้กับไขมัน', 'Biostimulator or filler, where the dermis meets the fat'), fit(['Rolling', 'Boxcar']))}</div>`)
+  + step(2, 2, T('ทำให้เนื้อฟู เลือกตามชนิดหลุม', 'Lift the scar base, chosen by scar type'), T('หลุมแต่ละแบบใช้วิธีต่างกัน', 'Each scar type needs its own method'), `<div class="grid g3">
+      ${pic(im('s_m_tca.jpg'), T('แต้มกรดในหลุม', 'TCA CROSS'), LANG === 'th' ? 'TCA CROSS' : '', `<p>${T('ทุก 4–6 สัปดาห์ รวม 3–6 ครั้ง', 'Every 4–6 weeks, 3–6 sessions')}</p>` + fit(['Ice pick', T('Boxcar แคบลึก', 'Narrow, deep boxcar')]))}
+      ${pic(im('s_m_punch.jpg'), T('ตัดหลุมออกแล้วเย็บ', 'Punch excision'), LANG === 'th' ? 'Punch excision' : '', `<p>${T('เหลือแผลเส้นตรงเล็ก ๆ', 'Leaves a small straight-line scar')}</p>` + fit([T('Ice pick ลึก', 'Deep ice pick')]))}
+      ${pic(im('s_m_rf.jpg'), T('เข็มคลื่นวิทยุ', 'Microneedling RF'), 'Sylfirm, Morpheus', `<p>${T('3–4 ครั้ง ห่างกัน 4–6 สัปดาห์', '3–4 sessions, 4–6 weeks apart')}</p>` + fit([T('Boxcar กว้าง', 'Wide boxcar'), 'Rolling']))}
+      ${pic(im('s_m_pico.jpg') + pin(50, 14, T('LIOB เรียงที่ความลึกเดียว', 'LIOB in a row at one depth')), T('พิโคเลเซอร์แบบแฟรกชั่นนัล', 'Fractional pico laser'), T('ไม่เปิดผิว พักฟื้นสั้น', 'Non-ablative, short downtime'), fit([T('Boxcar ตื้น', 'Shallow boxcar')]))}
+      ${pic(im('s_m_nafl.jpg'), T('เลเซอร์ไม่เปิดผิว', 'Non-ablative fractional laser'), '1550, 1540 nm', fit([T('Boxcar ตื้น', 'Shallow boxcar'), 'Rolling']))}
+      ${pic(im('s_m_idfill.jpg'), T('ฉีดเติมในหนังแท้', 'Intradermal filler'), T('สำหรับหลุมที่เนื้อหายไปมาก', 'For scars with a lot of tissue loss'), fit([T('Boxcar ที่ดึงผิวแล้วตื้นขึ้น', 'Boxcar that flattens when stretched')]))}</div>`)
+  + step(3, 3, T('เกลี่ยผิวด้านบน', 'Resurface the top layer'), T('ลบขอบหลุมให้ผิวเรียบเสมอกัน', 'Smooth the scar edges level with the skin'), `<div class="grid g3">
+      ${pic(im('s_m_abl_full.jpg'), T('ลอกผิวทั้งแผ่น', 'Fully ablative laser'), 'CO₂, Er:YAG', `<p>${T('เกลี่ยขอบได้เรียบที่สุด พักฟื้น 1–2 สัปดาห์ ผิวเอเชียและคนเป็นฝ้าเสี่ยงรอยดำ', 'Smooths the edges best. Downtime 1–2 weeks. Higher risk of dark marks in Asian skin and in people with melasma')}</p>`)}
+      ${pic(im('s_m_abl_frac.jpg'), T('เจาะเป็นรู โหมดตาราง', 'Fractional ablative laser'), 'CO₂, Er:YAG', `<p>${T('หายเร็วกว่า 3–7 วัน เสี่ยงรอยดำน้อยกว่า ต้องทำ 3–5 ครั้ง', 'Heals faster, in 3–7 days. Lower risk of dark marks. Needs 3–5 sessions')}</p>`)}
+      <div class="sec">${facts([[T('ได้ผลมากสุดในครั้งเดียว', 'Most change in one session'), T('ลอกผิวทั้งแผ่น แลกกับการพักฟื้นที่นานกว่า', 'Fully ablative laser, at the cost of longer downtime')], [T('ผิวคล้ำง่าย หรือเป็นฝ้า', 'Skin that darkens easily, or melasma'), T('โหมดตารางปลอดภัยกว่า', 'Fractional mode is safer')]])}</div></div>`)
+  + sec(T('ทำไมต้องหลายครั้ง', 'Why several sessions are needed'), '', pic(im('s_x_sessions.jpg') + pin(12.5, 92, T('ก่อนรักษา', 'Before'), 'sm') + pin(37.5, 92, T('ครั้งแรก', 'First session'), 'sm') + pin(62.5, 92, T('ระหว่างคอร์ส', 'Mid-course'), 'sm') + pin(87.5, 92, T('ครบคอร์ส', 'End of course'), 'sm'),
+      T('คอลลาเจนใหม่ค่อย ๆ เติมทีละชั้น', 'New collagen fills in layer by layer'), T('ผิวยังสร้างคอลลาเจนต่ออีก 3–6 เดือนหลังครั้งสุดท้าย', 'Skin keeps building collagen for 3–6 months after the last session')))
+  + `<div class="note">${T('ไม่ทำกรด TCA กับเลเซอร์ที่จุดเดียวกันในวันเดียวกัน ถ้าเคยเป็นคีลอยด์หรือกินยา Isotretinoin อยู่ แจ้งแพทย์ก่อน', 'TCA and laser are not done on the same spot on the same day. Tell the doctor first if you have ever had a keloid or are taking isotretinoin.')}</div>`;
+}});
+// ---------- shared: numbered pins, photo pairs, tables ----------
+const np = (x, y, n, c = '') => `<span class="npin" style="left:${x}%;top:${y}%;${c ? `--pc:${c}` : ''}">${n}</span>`;
+const pair = (a, b) => `<span class="pair">${im(a)}${im(b)}</span>`;
+// rows: [[name, small], cell, cell...]
+function tbl(headers, rows, cls = '') {
+  return `<div class="scroll"><table class="${cls}"><thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<td><b>${c[0]}</b>${c[1] ? `<small>${c[1]}</small>` : ''}</td>` : `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const sub = (t, body) => `<div class="sec"><h3 class="subh">${t}</h3>${body}</div>`;
+const NMJ1 = () => pin(50, 7, T('เส้นประสาท', 'Nerve')) + pin(98, 50, T('ถุงสารสื่อประสาท', 'Messenger vesicles'), 'r sm') + pin(2, 60, 'Acetylcholine', 'l sm') + pin(50, 93, T('กล้ามเนื้อหดตัว', 'Muscle contracts'));
+const NMJ2 = () => pin(50, 7, T('เส้นประสาท', 'Nerve')) + pin(98, 50, T('ถุงปล่อยออกไม่ได้', 'Vesicles cannot release'), 'r sm') + pin(2, 60, T('ยาตัด SNAP-25', 'Drug cuts SNAP-25'), 'l sm') + pin(50, 93, T('กล้ามเนื้อคลาย', 'Muscle relaxes'));
+
+// ---------- acne: how to use each agent, 1726 nm lasers ----------
+function acneDose() {
+  const H = [T('ยา', 'Treatment'), T('ขนาดและวิธีใช้', 'Dose and how to use'), T('ข้อควรรู้', 'Good to know')];
+  const top = [
+    [[T('เรตินอยด์ชนิดทา', 'Topical retinoid'), 'Adapalene 0.1%, 0.3% · Tretinoin 0.025–0.05%'], T('ปริมาณเท่าเมล็ดถั่วเขียวทั้งหน้า ทาบาง ๆ ก่อนนอน เริ่มคืนเว้นคืน 2 สัปดาห์แรก', 'A pea-sized amount for the whole face, in a thin layer at bedtime. Start every other night for the first 2 weeks'), T('ทามอยส์เจอไรเซอร์และกันแดด งดเมื่อตั้งครรภ์', 'Use moisturiser and sunscreen. Avoid in pregnancy')],
+    [['Benzoyl peroxide', '2.5–5%'], T('วันละครั้งตอนเช้า หรือทาทิ้งไว้ 5–10 นาทีแล้วล้างออก', 'Once daily in the morning, or leave on for 5–10 minutes, then rinse off'), T('ทำให้ผ้าและผมสีด่างได้', 'Can bleach fabric and hair')],
+    [['Clindamycin', '1% gel, solution'], T('วันละ 1–2 ครั้ง ใช้คู่กับ Benzoyl peroxide เสมอ', '1–2 times daily, always with benzoyl peroxide'), T('ประเมินที่ 12 สัปดาห์ หยุดให้เร็วที่สุด ลดเชื้อดื้อยา', 'Review at 12 weeks and stop as early as possible, to limit antibiotic resistance')],
+    [['Azelaic acid', '15–20%'], T('วันละ 2 ครั้ง', 'Twice daily'), T('ใช้ได้เมื่อตั้งครรภ์ ช่วยรอยดำ', 'Can be used in pregnancy. Helps dark marks')],
+  ];
+  const oral = [
+    [['Doxycycline', ''], T('100 mg วันละ 1–2 ครั้ง หลังอาหาร ดื่มน้ำตามมาก ไม่นอนทันที', '100 mg 1–2 times daily after food, with plenty of water. Do not lie down straight after'), T('ไม่เกิน 3–4 เดือน ผิวไวแดด ห้ามในหญิงตั้งครรภ์', '3–4 months at most. Makes skin sun-sensitive. Not for use in pregnancy')],
+    [['Isotretinoin', ''], T('0.5–1 mg/kg/วัน พร้อมอาหาร ขนาดต่ำ 0.25–0.4 mg/kg/วันในสิวปานกลาง รวมสะสม 120–150 mg/kg', '0.5–1 mg/kg/day with food. Low dose 0.25–0.4 mg/kg/day for moderate acne. Total cumulative dose 120–150 mg/kg'), T('คุมกำเนิดตั้งแต่ 1 เดือนก่อนเริ่มยา ระหว่างกินยา และหลังหยุดยา 1 เดือน ตรวจเลือดตับและไขมัน ปากและผิวแห้ง', 'Contraception from 1 month before starting, during treatment and for 1 month after stopping. Blood tests for liver and lipids. Dry lips and skin')],
+    [['Spironolactone', T('ผู้หญิง', 'Women')], T('50–100 mg/วัน', '50–100 mg/day'), T('เห็นผล 3–6 เดือน ห้ามตั้งครรภ์ ประจำเดือนอาจคลาดเคลื่อน', 'Results in 3–6 months. Do not become pregnant. Periods may become irregular')],
+    [[T('ยาคุมกำเนิดชนิดฮอร์โมนรวม', 'Combined oral contraceptive'), T('ผู้หญิง', 'Women')], T('วันละ 1 เม็ด', '1 tablet daily'), T('เห็นผล 3–6 เดือน คัดกรองความเสี่ยงลิ่มเลือดก่อน', 'Results in 3–6 months. Blood-clot risk is checked first')],
+  ];
+  const proc = [
+    [[T('ฉีดสิว', 'Steroid injection'), 'Triamcinolone'], T('2.5–3.3 mg/ml เม็ดละ 0.05–0.1 ml', '2.5–3.3 mg/ml, 0.05–0.1 ml per spot'), T('ฉีดมากไปผิวบุ๋มชั่วคราวได้', 'Too much can leave a temporary dent')],
+    [[T('ลอกผิวด้วยกรด', 'Chemical peel'), 'Salicylic acid 20–30%'], T('ทุก 2–4 สัปดาห์ 4–6 ครั้ง', 'Every 2–4 weeks, 4–6 sessions'), T('ลดสิวอุดตันและรอยดำ', 'Fewer blackheads, whiteheads and dark marks')],
+    [[T('เลเซอร์ 1726 nm', '1726 nm laser'), 'AviClear, Accure'], T('3–4 ครั้ง ห่างกันราว 4 สัปดาห์', '3–4 sessions, about 4 weeks apart'), T('ลดการทำงานของต่อมไขมัน ไม่ต้องกินยา', 'Reduces oil-gland activity. No tablets needed')],
+  ];
+  return sub(T('ยาทา', 'Topical'), tbl(H, top)) + sub(T('ยากิน', 'Oral'), tbl(H, oral)) + sub(T('หัตถการ', 'Procedures'), tbl(H, proc));
+}
+function acneLaser() {
+  const rows = [
+    [['AviClear', 'Cutera'], T('หัวเครื่องแซฟไฟร์เย็นแนบผิว', 'Cooled sapphire tip in contact with the skin'), T('3 ครั้ง ห่างกันราว 4 สัปดาห์', '3 sessions, about 4 weeks apart'), T('ส่วนใหญ่ไม่ต้องใช้ยาชา', 'Usually not needed'), T('US FDA มีนาคม 2022 สิวอักเสบเล็กน้อยถึงรุนแรง', 'US FDA, March 2022, for mild to severe inflammatory acne')],
+    [['Accure', 'Accure Acne'], T('ลมเย็น และวัดอุณหภูมิผิวขณะยิง', 'Air cooling with live skin-temperature monitoring'), T('4 ครั้ง ห่างกันราว 4 สัปดาห์', '4 sessions, about 4 weeks apart'), T('มักใช้ยาชาร่วม', 'Often used'), T('US FDA พฤศจิกายน 2022 สิวอักเสบเล็กน้อยถึงรุนแรง', 'US FDA, November 2022, for mild to severe inflammatory acne')],
+  ];
+  return `<div class="grid g2">
+    ${pic(im('acne_laser.jpg') + pin(50, 8, '1726 nm') + pin(76, 56, T('ต่อมไขมัน', 'Oil gland'), 'sm'), T('แสง 1726 nm ถูกไขมันดูดซับมากกว่าน้ำ', '1726 nm light is absorbed more by oil than by water'), T('ความร้อนจึงเกิดที่ต่อมไขมันเป็นหลัก ผิวด้านบนถูกทำให้เย็นไว้', 'So the heat forms mainly in the oil gland while the surface is kept cool'))}
+    <div class="sec">${facts([
+      [T('ต้นเหตุที่แก้', 'The cause it treats'), T('ต่อมไขมันทำงานน้อยลง น้ำมันลดลง', 'Oil glands slow down and make less oil')],
+      [T('เห็นผล 1–3 เดือน', 'Results in 1–3 months'), T('และดีขึ้นต่อเนื่องหลังครั้งสุดท้าย งานวิจัยติดตามผลถึง 1 ปี', 'And keep improving after the last session. Studies followed patients for up to 1 year')],
+      [T('ช่วงแรกสิวอาจเห่อ', 'A flare can come first'), T('แดง บวม 1–2 วัน และสิวขึ้นชั่วคราวใน 2–4 สัปดาห์แรก', 'Redness and swelling for 1–2 days, and temporary breakouts in the first 2–4 weeks')],
+      [T('เหมาะกับ', 'Best for'), T('คนที่กินยา Isotretinoin ไม่ได้หรือไม่อยากกิน ใช้ได้ทุกสีผิว', 'People who cannot take isotretinoin or prefer not to. Suitable for all skin tones')]])}</div></div>`
+    + tbl([T('เครื่อง', 'Device'), T('ระบบความเย็น', 'Cooling'), T('จำนวนครั้ง', 'Sessions'), T('ยาชา', 'Anaesthetic'), T('การรับรอง', 'Clearance')], rows);
+}
+
+// ---------- pigment: melasma options, other pigment types ----------
+function melasmaTables() {
+  const H = [T('ยาหรือวิธี', 'Medicine or method'), T('ขนาดและวิธีใช้', 'Dose and how to use'), T('ข้อควรรู้', 'Good to know')];
+  const top = [
+    [['Hydroquinone', '2–4%'], T('ทาบาง ๆ เฉพาะปื้นฝ้า ก่อนนอน ใช้ 3–4 เดือนแล้วพัก', 'Thin layer on the melasma patches only, at bedtime. Use for 3–4 months, then take a break'), T('ระคายเคืองได้ ใช้ต่อเนื่องนานเสี่ยงผิวคล้ำถาวร (Ochronosis)', 'Can irritate. Long continuous use risks permanent darkening (ochronosis)')],
+    [[T('ครีมสูตรผสม 3 ตัว', 'Triple combination cream'), 'Hydroquinone 4% + Tretinoin 0.05% + Fluocinolone 0.01%'], T('ก่อนนอน 8–12 สัปดาห์ แล้วลดเหลือสัปดาห์ละ 2 คืน ไม่เกิน 6 เดือน จากนั้นเปลี่ยนเป็นยาทาที่ไม่มี Hydroquinone', 'At bedtime for 8–12 weeks, then 2 nights a week, for no more than 6 months. Then switch to a cream without hydroquinone'), T('ได้ผลดีที่สุดในกลุ่มยาทา ใช้นานผิวบางและเส้นเลือดขยาย', 'The most effective topical treatment. Long use thins the skin and widens small blood vessels')],
+    [[T('เรตินอยด์', 'Retinoid'), 'Tretinoin 0.025–0.05%, Adapalene'], T('ก่อนนอน เริ่มคืนเว้นคืน', 'At bedtime. Start every other night'), T('เห็นผลช้า 3–6 เดือน งดเมื่อตั้งครรภ์', 'Slow: results in 3–6 months. Avoid in pregnancy')],
+    [['Azelaic acid', '15–20%'], T('วันละ 2 ครั้ง', 'Twice daily'), T('ใช้ได้เมื่อตั้งครรภ์และให้นมบุตร', 'Can be used in pregnancy and while breastfeeding')],
+    [['Thiamidol', '0.1–0.2%'], T('วันละ 2 ครั้งขึ้นไป', 'Twice daily or more'), T('ใช้ต่อเนื่องระยะยาวได้ เหมาะช่วงกันฝ้ากลับ', 'Can be used long term. Suits the maintenance phase')],
+    [['Tranexamic acid', T('ชนิดทา 2–5%', 'Topical 2–5%')], T('วันละ 2 ครั้ง', 'Twice daily'), T('อ่อนกว่าแบบกิน ระคายเคืองน้อย', 'Weaker than the oral form. Little irritation')],
+    [['Cysteamine', '5%'], T('ทาทิ้งไว้ 15 นาทีแล้วล้างออก วันละครั้ง', 'Leave on for 15 minutes, then rinse off. Once daily'), T('มีกลิ่น ใช้เป็นทางเลือกแทน Hydroquinone', 'Has an odour. An alternative to hydroquinone')],
+    [['Kojic acid, Arbutin, Niacinamide, Vitamin C', ''], T('วันละ 1–2 ครั้ง', '1–2 times daily'), T('ฤทธิ์อ่อน ใช้เสริมและใช้ระยะยาว', 'Mild effect. Used as add-ons and long term')],
+  ];
+  const oral = [
+    [['Tranexamic acid', ''], T('250 mg วันละ 2 ครั้ง นาน 8–12 สัปดาห์ บางรายถึง 6 เดือน', '250 mg twice daily for 8–12 weeks, up to 6 months in some people'), T('คัดกรองก่อน: ประวัติลิ่มเลือด ยาคุมกำเนิด สูบบุหรี่ ตั้งครรภ์ ฝ้ากลับได้หลังหยุดยา', 'Screening first: past blood clots, contraceptive pill, smoking, pregnancy. Melasma can return after stopping')],
+    [['Polypodium leucotomos', ''], T('240 mg วันละ 2 ครั้ง', '240 mg twice daily'), T('เสริมการกันแดด ไม่แทนครีมกันแดด', 'Adds to sun protection, does not replace sunscreen')],
+    [[T('Glutathione ชนิดกิน', 'Oral glutathione'), ''], T('250–500 mg/วัน', '250–500 mg/day'), T('หลักฐานยังจำกัด', 'Evidence is limited')],
+  ];
+  const proc = [
+    [[T('ลอกผิวด้วยกรด', 'Chemical peel'), 'Glycolic 20–50%, Salicylic 20–30%, Jessner'], T('ทุก 2–4 สัปดาห์ 4–6 ครั้ง', 'Every 2–4 weeks, 4–6 sessions'), T('ลอกชั้นตื้นเท่านั้น ถ้าระคายเคืองมากเกิดรอยดำได้', 'Superficial peels only. Strong irritation can leave dark marks')],
+    [[T('เลเซอร์โทนนิ่ง', 'Laser toning'), 'Low-fluence Q-switched Nd:YAG 1064 nm'], T('พลังงานต่ำ ทุก 1–2 สัปดาห์ 5–10 ครั้ง', 'Low energy, every 1–2 weeks, 5–10 sessions'), T('ทำถี่หรือมากเกินไปเกิดด่างขาวเป็นจุดได้', 'Too many or too frequent sessions can leave white spots')],
+    [[T('พิโคเลเซอร์', 'Pico laser'), '1064 nm'], T('พลังงานต่ำ ทุก 2–4 สัปดาห์ 4–6 ครั้ง', 'Low energy, every 2–4 weeks, 4–6 sessions'), T('ความร้อนน้อยกว่า', 'Less heat')],
+    [[T('เลเซอร์แฟรกชั่นนัลไม่เปิดผิว', 'Non-ablative fractional laser'), '1927 nm Thulium'], T('พลังงานต่ำ ทุก 4 สัปดาห์ 3–4 ครั้ง', 'Low energy, every 4 weeks, 3–4 sessions'), T('ช่วยให้ยาทาซึมดีขึ้น มีความเสี่ยงรอยดำ', 'Helps creams absorb better. Some risk of dark marks')],
+    [[T('เข็มขนาดเล็ก + Tranexamic acid', 'Microneedling + tranexamic acid'), ''], T('ทุก 4 สัปดาห์ 3–4 ครั้ง', 'Every 4 weeks, 3–4 sessions'), T('พักฟื้นสั้น', 'Short downtime')],
+    [[T('เลเซอร์เส้นเลือด', 'Vascular laser'), '595 nm, 577 nm'], T('ทุก 4 สัปดาห์ 3–4 ครั้ง', 'Every 4 weeks, 3–4 sessions'), T('สำหรับฝ้าที่มีเส้นเลือดฝอยเด่น', 'For melasma with prominent small vessels')],
+    [['IPL', ''], T('เฉพาะบางราย', 'Selected cases only'), T('ระวัง ฝ้าเข้มขึ้นได้', 'Caution: can darken melasma')],
+  ];
+  const inj = [
+    [[T('Tranexamic acid ฉีดในชั้นผิว', 'Intradermal tranexamic acid'), ''], T('4 mg/ml จุดละ 0.05 ml ห่างกัน 1 ซม. ทุก 2–4 สัปดาห์ 3–6 ครั้ง', '4 mg/ml, 0.05 ml per point, points 1 cm apart. Every 2–4 weeks, 3–6 sessions'), T('ได้ผลเฉพาะบริเวณที่ฉีด เจ็บและช้ำได้', 'Works only where injected. Can hurt and bruise')],
+    [[T('PRP ฉีดในชั้นผิว', 'Intradermal PRP'), ''], T('เดือนละครั้ง 3 ครั้ง', 'Once a month, 3 sessions'), T('หลักฐานระดับปานกลาง', 'Moderate evidence')],
+    [['Polynucleotide, Exosome', ''], T('ยังไม่มีขนาดมาตรฐาน', 'No standard dose yet'), T('หลักฐานยังน้อย', 'Little evidence so far')],
+    [[T('Glutathione ฉีดเข้าเส้น', 'Intravenous glutathione'), ''], T('ไม่แนะนำ', 'Not recommended'), T('แนวทางสากลไม่แนะนำ เพราะไม่มีหลักฐานและมีความเสี่ยง', 'International guidelines advise against it: no evidence, and it carries risks')],
+  ];
+  return sub(T('ยาทา', 'Topical'), tbl(H, top)) + sub(T('ยากิน', 'Oral'), tbl(H, oral)) + sub(T('หัตถการ', 'Procedures'), tbl(H, proc)) + sub(T('ยาฉีด', 'Injections'), tbl(H, inj));
+}
+function pigmentTable() {
+  const H = [T('ชนิด', 'Type'), T('วิธีหลัก', 'Main treatment'), T('จำนวนครั้งและระยะห่าง', 'Sessions and interval'), T('หลังทำ', 'After treatment'), T('ข้อควรรู้', 'Good to know')];
+  return tbl(H, [
+    [[T('กระ', 'Freckles'), 'Ephelides'], T('เลเซอร์เม็ดสี Q-switched หรือ Pico 532 nm, 755 nm หรือ IPL', 'Pigment laser (Q-switched or pico) 532 nm or 755 nm, or IPL'), T('1–2 ครั้ง ห่างกัน 4–6 สัปดาห์', '1–2 sessions, 4–6 weeks apart'), T('สะเก็ดบาง ๆ หลุดใน 5–7 วัน', 'Thin crusts fall off in 5–7 days'), T('กลับมาได้ถ้าโดนแดด กันแดดคือการรักษาระยะยาว', 'Can return with sun exposure. Sun protection is the long-term treatment')],
+    [[T('กระแดด', 'Solar lentigo'), 'Solar lentigines'], T('เลเซอร์เม็ดสี Q-switched หรือ Pico 532 nm ทางเลือก: จี้เย็น เลเซอร์ CO₂ หรือ Er:YAG', 'Pigment laser (Q-switched or pico) 532 nm. Alternatives: cryotherapy, CO₂ or Er:YAG laser'), T('1–2 ครั้ง', '1–2 sessions'), T('สะเก็ดหลุดใน 5–7 วัน ห้ามแกะ', 'Crusts fall off in 5–7 days. Do not pick'), T('ผิวเอเชียเกิดรอยดำหลังเลเซอร์ได้ราว 10–30% (บางรายงานถึง 47%) จางใน 2–6 เดือน Pico อาจเสี่ยงน้อยกว่า', 'In Asian skin, dark marks after laser occur in about 10–30% (up to 47% in some reports) and fade in 2–6 months. Pico may carry less risk')],
+    [[T('กระลึก', "Hori's nevus"), 'ABNOM'], T('เลเซอร์เม็ดสี Q-switched หรือ Pico 1064 nm หรือ 755 nm', 'Pigment laser (Q-switched or pico) 1064 nm or 755 nm'), T('3–10 ครั้งขึ้นไป ห่างกัน 4–8 สัปดาห์', '3–10 sessions or more, 4–8 weeks apart'), T('แดง บวม 2–3 วัน', 'Redness and swelling for 2–3 days'), T('ระหว่างคอร์สมีรอยดำชั่วคราวได้บ่อย ถ้ามีฝ้าร่วม คุมฝ้าไปพร้อมกัน', 'Temporary dark marks during the course are common. If melasma is also present, it is controlled at the same time')],
+    [[T('ปานโอตะ', 'Nevus of Ota'), ''], T('เลเซอร์เม็ดสี Q-switched หรือ Pico 1064, 755, 694 nm', 'Pigment laser (Q-switched or pico) 1064, 755 or 694 nm'), T('5–10 ครั้งขึ้นไป ห่างกัน 2–3 เดือนขึ้นไป', '5–10 sessions or more, at least 2–3 months apart'), T('แดง บวม 2–3 วัน', 'Redness and swelling for 2–3 days'), T('เริ่มรักษาเร็วได้ผลดีกว่า ถ้ามีสีที่ตาขาว ควรตรวจตากับจักษุแพทย์', 'Starting early gives better results. If the white of the eye is also coloured, have an eye check with an eye doctor')],
+    [[T('รอยดำหลังการอักเสบ', 'Post-inflammatory hyperpigmentation'), 'PIH'], T('คุมต้นเหตุ กันแดด ยาทา (Hydroquinone, Retinoid, Azelaic acid) ถ้าไม่จาง: ลอกผิวหรือเลเซอร์พลังงานต่ำ', 'Control the cause, sun protection, creams (hydroquinone, retinoid, azelaic acid). If it does not fade: peel or low-energy laser'), T('ยาทาต่อเนื่อง 8–12 สัปดาห์', 'Creams used continuously for 8–12 weeks'), T('ไม่มีแผล', 'No wound'), T('ชั้นตื้นมักจางใน 6–12 เดือน ชั้นลึกอาจใช้เวลาหลายปี', 'Shallow marks usually fade in 6–12 months. Deep ones can take years')],
+  ]);
+}
+// ============================================================ 4. PIGMENT
+function depthStrip() {
+  const r = rng(99); const cols = [
+    [T('กระ', 'Freckles'), '#b07a4a', [[60, 70, 16]]],
+    [T('กระแดด', 'Solar lentigo'), '#8a5a35', [[56, 76, 34]]],
+    [T('ฝ้า', 'Melasma'), '#9a6b45', [[50, 70, 22], [80, 104, 9]]],
+    [T('กระลึก', "Hori's nevus"), '#66768f', [[86, 128, 18]]],
+    [T('ปานโอตะ', 'Nevus of Ota'), '#56698c', [[86, 176, 30]]]];
+  let s = `<svg viewBox="0 0 600 226" role="img"><rect width="600" height="226" fill="#fff"/><rect y="30" width="600" height="40" fill="#f3b7a4"/><rect y="70" width="600" height="140" fill="#f9d5da"/><rect y="204" width="600" height="22" fill="#f6dc98"/><line x1="0" x2="600" y1="70" y2="70" stroke="#d98b7b" stroke-width="2"/>`;
+  cols.forEach(([name, c, bands], i) => { const x0 = i * 120;
+    if (i) s += `<line x1="${x0}" x2="${x0}" y1="26" y2="226" stroke="#fff" stroke-width="3"/>`;
+    s += `<text x="${x0 + 60}" y="18" text-anchor="middle" font-size="14" font-weight="500" fill="#1d2c31">${name}</text>`;
+    bands.forEach(([y0, y1, n]) => { for (let k = 0; k < n; k++) s += `<circle cx="${(x0 + 22 + r() * 76).toFixed(1)}" cy="${(y0 + r() * (y1 - y0)).toFixed(1)}" r="${(2.2 + r() * 1.6).toFixed(1)}" fill="${c}"/>`; });
+    if (i === 2) s += `<path d="M${x0 + 30} 100q8-12 16 0M${x0 + 70} 96q8-12 16 0" fill="none" stroke="#d9534f" stroke-width="2"/>`; });
+  s += `<text x="6" y="45" font-size="11" fill="#7a3e30">${T('หนังกำพร้า', 'Epidermis')}</text><text x="6" y="198" font-size="11" fill="#8b4a57">${T('หนังแท้', 'Dermis')}</text></svg>`;
+  return s;
+}
+B.push({ id: 'pigment', name: ['ฝ้า กระ จุดด่างดำ', 'Pigment'], render() {
+  const c = [
+    ['f_freckle.jpg', T('กระ', 'Freckles'), 'Ephelides', [[T('เริ่มเป็น', 'Starts'), T('วัยเด็ก', 'Childhood')], [T('ลักษณะ', 'Looks like'), T('จุดเล็กสีน้ำตาลอ่อน เข้มขึ้นเมื่อโดนแดด', 'Small light-brown spots, darker after sun')], [T('ชั้น', 'Depth'), T('ตื้น', 'Shallow')], [T('รักษา', 'Treatment'), T('เลเซอร์เม็ดสี 1–2 ครั้ง', 'Pigment laser, 1–2 sessions')]]],
+    ['f_lentigo.jpg', T('กระแดด', 'Solar lentigo'), 'Solar lentigines', [[T('เริ่มเป็น', 'Starts'), T('อายุ 30 ปีขึ้นไป', 'Age 30 and over')], [T('ลักษณะ', 'Looks like'), T('จุดน้ำตาลเข้ม ขอบชัด ไม่จางเอง', 'Dark brown spots, clear edge, do not fade on their own')], [T('ชั้น', 'Depth'), T('ตื้น', 'Shallow')], [T('รักษา', 'Treatment'), T('เลเซอร์เม็ดสี 1–2 ครั้ง สะเก็ดหลุด 5–7 วัน', 'Pigment laser, 1–2 sessions. Crusts fall off in 5–7 days')]]],
+    ['f_melasma.jpg', T('ฝ้า', 'Melasma'), 'Melasma', [[T('เริ่มเป็น', 'Starts'), T('อายุ 20–40 ปี ฮอร์โมนและแดดกระตุ้น', 'Age 20–40. Triggered by hormones and sun')], [T('ลักษณะ', 'Looks like'), T('ปื้นน้ำตาล สองข้างเท่ากัน', 'Brown patches, the same on both sides')], [T('ชั้น', 'Depth'), T('ตื้นและลึกปนกัน', 'Shallow and deep mixed')], [T('รักษา', 'Treatment'), T('กันแดด ยาทา ยากิน เลเซอร์เป็นตัวช่วย', 'Sun protection, creams, tablets. Laser is only an add-on')]]],
+    ['f_hori.jpg', T('กระลึก', "Hori's nevus"), "Hori's nevus", [[T('เริ่มเป็น', 'Starts'), T('อายุ 20–30 ปีขึ้นไป', 'Age 20–30 onwards')], [T('ลักษณะ', 'Looks like'), T('จุดเทาอมน้ำตาลบนโหนกแก้มสองข้าง', 'Grey-brown spots on both cheekbones')], [T('ชั้น', 'Depth'), T('ลึก', 'Deep')], [T('รักษา', 'Treatment'), T('เลเซอร์เม็ดสี 1064 nm หลายครั้ง ยาทาไม่ช่วย', '1064 nm pigment laser, many sessions. Creams do not help')]]],
+    ['f_ota.jpg', T('ปานโอตะ', 'Nevus of Ota'), 'Nevus of Ota', [[T('เริ่มเป็น', 'Starts'), T('แรกเกิดหรือวัยรุ่น', 'At birth or in the teens')], [T('ลักษณะ', 'Looks like'), T('ปื้นเทาอมฟ้าข้างเดียว รอบตา อาจมีที่ตาขาว', 'Blue-grey patch on one side, around the eye. May also colour the white of the eye')], [T('ชั้น', 'Depth'), T('ลึกมาก', 'Very deep')], [T('รักษา', 'Treatment'), T('เลเซอร์เม็ดสีหลายครั้ง หายแล้วมักไม่กลับ', 'Pigment laser, many sessions. Rarely returns once cleared')]]],
+  ];
+  return head(T('ฝ้า กระ และจุดด่างดำ', 'Melasma, freckles and dark spots'), T('จุดสีน้ำตาลบนหน้าไม่ใช่ฝ้าทุกอัน แต่ละชนิดมีเม็ดสีอยู่ลึกไม่เท่ากัน จึงรักษาคนละแบบ', 'Not every brown spot on the face is melasma. Each type holds its pigment at a different depth, so each is treated differently.'))
+  + sec(T('5 ชนิดที่พบบ่อย', 'Five common types'), T('ดูตำแหน่งและรูปแบบบนใบหน้า ภาพจำลอง', 'Look at the position and pattern on the face. Simulated images'), `<div class="grid g5">${c.map(([f, a, s, rows]) => pic(im(f), a, LANG === 'th' ? s : '', kv(rows))).join('')}</div>`)
+  + sec(T('เม็ดสีอยู่ชั้นไหน', 'Where the pigment sits'), T('ยิ่งลึก ยิ่งต้องทำเลเซอร์หลายครั้ง', 'Deeper pigment needs more laser sessions'), pic(depthStrip(), T('ชั้นตื้น ยาทาและเลเซอร์ถึงง่าย ชั้นลึกต้องใช้เลเซอร์ที่ลงลึก', 'Creams and lasers reach shallow pigment easily. Deep pigment needs a laser that goes deep'), T('ภาพจำลอง', 'Schematic')))
+  + sec(T('ฝ้ามี 3 แบบ', 'Three types of melasma'), T('ซ้าย ผิวที่เห็น ขวา ใต้ผิว', 'Left: what you see. Right: under the skin'), `<div class="grid g3">
+      ${pic(pair('p_ph_epi.jpg', 'p_t_epi.jpg'), T('ฝ้าตื้น', 'Epidermal (shallow) melasma'), LANG === 'th' ? 'Epidermal' : '', `<p>${T('น้ำตาล ขอบค่อนข้างชัด ตอบสนองต่อยาทาดีที่สุด', 'Brown with a fairly clear edge. Responds best to creams')}</p>`)}
+      ${pic(pair('p_ph_mixed.jpg', 'p_t_mixed.jpg'), T('ฝ้าผสม', 'Mixed melasma'), LANG === 'th' ? 'Mixed' : '', `<p>${T('พบบ่อยที่สุดในคนเอเชีย มักมีเส้นเลือดฝอยใต้ฝ้ามากขึ้น', 'The most common type in Asian people, often with more small blood vessels beneath')}</p>`)}
+      ${pic(pair('p_ph_derm.jpg', 'p_t_derm.jpg'), T('ฝ้าลึก', 'Dermal (deep) melasma'), LANG === 'th' ? 'Dermal' : '', `<p>${T('น้ำตาลอมเทา ขอบเลือน ยาทาไปถึงยาก ใช้เวลานานกว่า', 'Grey-brown with a blurred edge. Creams reach it poorly, so it takes longer')}</p>`)}</div>
+      <p class="credit">${T('ภาพผิวที่เห็นเป็นภาพตัวอย่าง', 'The skin-surface pictures are examples only')}</p>`)
+  + sec(T('ดูแลฝ้า', 'Managing melasma'), T('เป้าหมายคือคุมให้จางและไม่กลับมา', 'The aim is to fade it and stop it returning'), `<div class="grid g4">
+      ${pic(im('p_m_sun.jpg'), T('กันแดดทุกวัน', 'Sunscreen every day'), T('เริ่มได้เลย', 'Start now'), `<p>${T('SPF 50 ขึ้นไป แบบมีสีที่มีไอรอนออกไซด์ กันแสงที่ตามองเห็นด้วย', 'SPF 50 or higher, tinted with iron oxides so it also blocks visible light')}</p>`)}
+      ${pic(im('p_m_cream.jpg'), T('ยาทาลดการสร้างสี', 'Creams that reduce pigment'), T('เริ่มได้เลย', 'Start now'), `<p>${T('ทาต่อเนื่องหลายเดือน ประเมินทุก 8–12 สัปดาห์', 'Use continuously for several months. Review every 8–12 weeks')}</p>`)}
+      ${pic(im('p_m_oral.jpg'), T('ยากินกรดทรานเอกซามิก', 'Oral tranexamic acid'), T('ถ้ายังไม่ดีขึ้น', 'If not improving'), `<p>${T('ต้องคัดกรองความเสี่ยงลิ่มเลือดก่อน', 'Blood-clot risk must be checked first')}</p>`)}
+      ${pic(im('p_m_toning.jpg'), T('เลเซอร์พลังงานต่ำ', 'Low-energy laser'), T('ถ้าฝ้าดื้อ', 'If melasma is stubborn'), `<p>${T('เป็นตัวช่วย ไม่ใช้เดี่ยว ๆ', 'An add-on, not used on its own')}</p>`)}</div>
+      ${pic(im('p_x_relapse.jpg') + pin(12.5, 90, T('ก่อนรักษา', 'Before'), 'sm') + pin(37.5, 90, T('ฝ้าจาง', 'Faded'), 'sm') + pin(62.5, 90, T('ทายาต่อ', 'Cream continued'), 'sm') + pin(87.5, 90, T('หยุดดูแล โดนแดด', 'Care stopped, sun'), 'sm'), T('หลังฝ้าจาง ทายาต่อเพื่อกันฝ้ากลับ', 'After melasma fades, keep using the cream to stop it returning'), T('เซลล์สร้างเม็ดสียังอยู่ และพร้อมทำงานใหม่เมื่อโดนแดด', 'The pigment cells are still there and start working again with sun exposure'), '', 'mid')}`)
+  + sec(T('ตัวเลือกรักษาฝ้า', 'Melasma treatment options'), T('ขนาดที่ใช้ทั่วไป แพทย์ปรับตามแต่ละคน', 'Usual doses. The doctor adjusts them for each person'), melasmaTables())
+  + sec(T('หน้าตาคล้ายฝ้า แต่ไม่ใช่', 'Looks like melasma, but is not'), '', `<div class="grid g3">
+      ${pic(im('p_lentigo.jpg'), T('กระแดด', 'Solar lentigo'), '', `<p>${T('จุดขอบคม แยกกันเป็นจุด เลเซอร์ได้ผลดี', 'Sharp-edged separate spots. Laser works well')}</p><p class="credit">Lee et al., J Cosmet Regen Med 2026 (CC BY 4.0)</p>`)}
+      ${pic(im('p_hori.jpg'), T('กระลึก', "Hori's nevus"), '', `<p>${T('จุดเทาบนโหนกแก้มสองข้าง มักพบร่วมกับฝ้า', 'Grey spots on both cheekbones, often seen together with melasma')}</p><p class="credit">Martínez-Ortega et al., Cureus 2024 (CC BY 4.0)</p>`)}
+      ${pic(im('p_pih.jpg'), T('รอยดำหลังการอักเสบ', 'Post-inflammatory hyperpigmentation'), 'PIH', `<p>${T('ขึ้นตรงที่เคยเป็นสิว ผื่น หรือแผล จางเองได้เมื่อคุมต้นเหตุ', 'Appears where there was acne, a rash or a wound. Can fade on its own once the cause is controlled')}</p><p class="credit">Persson et al., Cureus 2026 (CC BY 4.0)</p>`)}</div>
+      <div class="note warn"><b>${T('วินิจฉัยก่อนยิงเลเซอร์', 'Diagnose before any laser')}</b> ${T('เลเซอร์แรงหรือ IPL ที่ช่วยกระได้ดี อาจทำให้ฝ้าเข้มขึ้น', 'A strong laser or IPL that works well on freckles may make melasma darker.')}</div>`)
+  + sec(T('รักษาจุดด่างดำแต่ละชนิด', 'Treating each type of dark spot'), '', pigmentTable());
+}});
+
+// ============================================================ 5. FILLER & BIOSTIMULATOR
+// face landmarks as fractions of the cropped face photo (x, y), right side of the picture; mirror x for the left
+const FP = { temple: [82, 41], trough: [66, 57], cheek: [75, 64], nlf: [61, 74], mario: [62, 85.5], jaw: [75, 87], lips: [50, 80.5], chin: [50, 93], forehead: [50, 29], glab: [50, 44], crow: [80, 50], mass: [79, 75] };
+B.push({ id: 'filler', name: ['ฟิลเลอร์ และสารกระตุ้นคอลลาเจน', 'Fillers and biostimulators'], render() {
+  const map = im('skin.jpg') + pin(96, 10, T('เลเซอร์ สกินบูสเตอร์', 'Laser, skin booster'), 'r') + pin(96, 24, T('คลื่นวิทยุ RF', 'Radiofrequency (RF)'), 'r') + pin(96, 56, T('ฟิลเลอร์ สารกระตุ้นคอลลาเจน', 'Filler, biostimulator'), 'r') + pin(96, 86, 'HIFU', 'r') + pin(96, 96.5, T('โบทูลินัมท็อกซิน', 'Botulinum toxin'), 'r')
+    + pin(4, 6, T('ผิว', 'Skin'), 'l') + pin(4, 56, T('ไขมัน', 'Fat'), 'l') + pin(4, 86, 'SMAS', 'l') + pin(4, 96.5, T('กล้ามเนื้อ', 'Muscle'), 'l');
+  const R = (k) => 50 + FP[k][0] / 2;   // x on the right-hand photo of a pair
+  const aging = pair('f_base.jpg', 'f_aged.jpg') + pin(25, 6, T('อายุน้อย', 'Younger')) + pin(75, 6, T('อายุมากขึ้น', 'Older'))
+    + np(R('temple') + 3, FP.temple[1] - 6, 1) + np(R('trough'), FP.trough[1] + 1, 2) + np(R('cheek') + 2, FP.cheek[1] + 2, 3) + np(R('nlf') - 1, FP.nlf[1], 4) + np(R('mario'), FP.mario[1] + 1, 5) + np(R('jaw') + 2.5, FP.jaw[1] + 2, 6);
+  const both = '#0e6b67', ha = '#2c6791';
+  const z = (k, n, c, dx = 0, dy = 0) => np(FP[k][0] + dx, FP[k][1] + dy, n, c) + (FP[k][0] === 50 ? '' : np(100 - FP[k][0] - dx, FP[k][1] + dy, n, c));
+  const zones = im('f_base.jpg') + z('temple', 1, both, 1, -4) + z('cheek', 2, both) + z('trough', 3, ha) + z('nlf', 4, both) + z('lips', 5, ha) + z('chin', 6, both) + z('jaw', 7, both, 2, 0);
+  const chart = curve({ label: 'volume over time', x0: 0, x1: 26, yTop: T('เต็มที่', 'Full'), xLabel: T('เดือนหลังฉีด', 'Months after injection'),
+    ticks: [[0, T('วันฉีด', 'Day 0')], [3, '3'], [6, '6'], [12, '12'], [18, '18'], [24, '24']],
+    series: [
+      { color: '#2c6791', label: T('ฟิลเลอร์ HA', 'HA filler'), pts: [[0, 96], [1, 100], [4, 96], [8, 80], [12, 56], [15, 34], [18, 18], [22, 8], [26, 4]] },
+      { color: '#35775a', label: T('สารกระตุ้นคอลลาเจน', 'Biostimulator'), pts: [[0, 38], [0.6, 22], [1.5, 30], [3, 62], [5, 90], [7, 100], [12, 98], [18, 88], [22, 70], [26, 50]] }] });
+  // HA filler SKUs by use
+  const sku = [
+    [T('คุณภาพผิว ฉีดในชั้นผิว', 'Skin quality, intradermal'), 'Skinboosters Vital <small>20 mg/ml</small> Vital Light <small>12 mg/ml</small>', 'Volite <small>12 mg/ml</small>', 'Hydrobooster'],
+    [T('ริ้วรอยตื้นถึงปานกลาง', 'Fine to moderate lines'), 'Refyne', 'Volbella <small>15 mg/ml</small>', 'Touch <small>23 mg/ml</small>'],
+    [T('ใต้ตา', 'Tear trough'), 'Eyelight', 'Volbella', ''],
+    [T('ริมฝีปาก', 'Lips'), 'Kysse', 'Volbella, Volift', 'Touch'],
+    [T('ร่องแก้ม ร่องลึกปานกลาง', 'Nasolabial folds, moderately deep folds'), 'Refyne, Defyne', 'Volift <small>17.5 mg/ml</small>', 'Restore <small>23 mg/ml</small>'],
+    [T('แก้ม เติมปริมาตร', 'Cheek volume'), 'Lyft, Volyme', 'Voluma <small>20 mg/ml</small>', 'Core <small>25 mg/ml</small>'],
+    [T('คาง กรอบหน้า โครงหน้า', 'Chin, jawline, facial structure'), 'Lyft, Defyne', 'Volux <small>25 mg/ml</small>', 'Core'],
+  ];
+  const dash = '<span class="miss"></span>';
+  const skuTable = `<div class="scroll"><table><thead><tr><th>${T('ใช้ตรงไหน', 'Where it is used')}</th><th>Restylane<small>Galderma · NASHA, OBT · 20 mg/ml</small></th><th>Juvéderm<small>Allergan · Vycross</small></th><th>Definisse<small>RELIFE · XTR</small></th></tr></thead><tbody>
+    ${sku.map(([u, a, b, c]) => `<tr><td><b>${u}</b></td><td>${a || dash}</td><td>${b || dash}</td><td>${c || dash}</td></tr>`).join('')}</tbody></table></div>
+    <p class="credit">${T('ทุกตัวเป็นกรดไฮยาลูรอนิก สลายออกได้ด้วย Hyaluronidase อยู่ได้ราว 6–18 เดือนตามรุ่นและตำแหน่ง รุ่นที่เนื้อแน่นกว่าวางชั้นลึกกว่าและอยู่นานกว่า', 'All are hyaluronic acid and can be dissolved with hyaluronidase. They last about 6–18 months depending on the product and where it is placed. Firmer gels are placed deeper and last longer.')}</p>`;
+  // biostimulator brands
+  const bio = [
+    ['Radiesse', 'Merz', T('CaHA 30% ในเจลพา', 'CaHA 30% in a gel carrier'), T('เติมได้ทันที แล้วกระตุ้นต่อ', 'Fills at once, then stimulates collagen'), T('1–2 ครั้ง', '1–2 sessions'), T('12–18 เดือน', '12–18 months'), T('ปรับได้: เข้มข้นเพื่อโครงหน้า เจือจางเพื่อคุณภาพผิว', 'Adjustable: concentrated for facial structure, diluted for skin quality')],
+    ['HArmonyCa', 'Allergan', T('HA 20 mg/ml + CaHA 55.7%', 'HA 20 mg/ml + CaHA 55.7%'), T('ยกทันทีจาก HA แล้วกระตุ้นจาก CaHA', 'Immediate lift from the HA, then collagen stimulation from the CaHA'), T('1 ครั้ง เติมได้', '1 session, can be topped up'), T('ติดตามผลถึง 12 เดือน', 'Results followed for up to 12 months'), T('ลูกผสม ส่วน HA สลายได้ ส่วน CaHA สลายไม่ได้', 'Hybrid. The HA part can be dissolved, the CaHA part cannot')],
+    ['Sculptra', 'Galderma', 'PLLA', T('ไม่เติมทันที ค่อย ๆ ขึ้นใน 1–3 เดือน', 'No immediate fill. Builds gradually over 1–3 months'), T('2–3 ครั้ง ห่าง 4–6 สัปดาห์', '2–3 sessions, 4–6 weeks apart'), T('ราว 2 ปี', 'About 2 years'), T('ผลเป็นธรรมชาติ เติมทั้งหน้า ข้อมูลระยะยาวมากที่สุด', 'Natural-looking, restores volume across the whole face, the most long-term data')],
+    ['AestheFill', 'Regen', 'PDLLA', T('ค่อย ๆ ขึ้น', 'Builds gradually'), T('1–3 ครั้ง', '1–3 sessions'), T('ราว 2 ปี', 'About 2 years'), T('เม็ดสารเป็นรูพรุน เติมปริมาตรได้มาก', 'Porous particles, can add a lot of volume')],
+    ['Juvelook', 'VAIM', T('PDLLA + HA', 'PDLLA + HA'), T('ค่อย ๆ ขึ้น', 'Builds gradually'), T('3 ครั้ง ห่าง 4 สัปดาห์', '3 sessions, 4 weeks apart'), T('ราว 1 ปีขึ้นไป', 'About 1 year or more'), T('เม็ดเล็ก ฉีดชั้นผิวได้ เน้นคุณภาพผิว รูขุมขน หลุมสิว', 'Small particles that can be injected into the skin. For skin quality, pores and acne scars')],
+    ['Ellansé', 'Sinclair', T('PCL 30% ในเจลพา', 'PCL 30% in a gel carrier'), T('เติมได้ทันที แล้วกระตุ้นต่อ', 'Fills at once, then stimulates collagen'), T('1 ครั้ง', '1 session'), T('รุ่น S ราว 18 เดือน รุ่น M ราว 2 ปี', 'S version about 18 months, M version about 2 years'), T('อยู่นาน เลือกระยะเวลาตามรุ่น', 'Long-lasting. Duration is chosen by version')],
+  ];
+  const bioTable = `<div class="scroll"><table><thead><tr><th>${T('แบรนด์', 'Brand')}</th><th>${T('สาร', 'Material')}</th><th>${T('เห็นผลแบบ', 'How results appear')}</th><th>${T('ทำกี่ครั้ง', 'Sessions')}</th><th>${T('อยู่ได้', 'Lasts')}</th><th>${T('จุดเด่น', 'Key feature')}</th></tr></thead><tbody>
+    ${bio.map(([a, m, s, e, n, d, k]) => `<tr><td><b>${a}</b><small>${m}</small></td><td>${s}</td><td>${e}</td><td>${n}</td><td>${d}</td><td>${k}</td></tr>`).join('')}</tbody></table></div>
+    <p class="credit">CaHA = Calcium hydroxylapatite · PLLA = Poly-L-lactic acid · PDLLA = Poly-D,L-lactic acid · PCL = Polycaprolactone. ${T('สารกระตุ้นคอลลาเจนสลายออกด้วยยาไม่ได้', 'Biostimulators cannot be dissolved with a drug.')}</p>`;
+  const lg = (c, t) => `<span class="chip line"><i style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:${c};margin-right:.4em"></i>${t}</span>`;
+  return head(T('ปรับรูปหน้าด้วยฟิลเลอร์และสารกระตุ้นคอลลาเจน', 'Facial contouring with fillers and biostimulators'), T('หน้าเปลี่ยนตามอายุทุกชั้น ตั้งแต่กระดูกถึงผิว ฟิลเลอร์เติมส่วนที่หายไปทันที ส่วนสารกระตุ้นคอลลาเจนให้ผิวสร้างเนื้อของตัวเองขึ้นมาช้า ๆ', 'The face changes with age at every layer, from bone to skin. Filler replaces lost volume at once, while a biostimulator prompts the skin to build its own tissue slowly.'))
+  + sec(T('หน้าเปลี่ยนอย่างไรตามอายุ', 'How the face changes with age'), '', `<div class="grid g2">
+      ${pic(aging, T('ปริมาตรหาย เนื้อเลื่อนลง', 'Volume is lost and tissue slides down'), T('กระดูกยุบ ไขมันฝ่อและเลื่อนลง เอ็นยึดหย่อน ผิวบาง ภาพจำลอง', 'Bone shrinks, fat thins and slides down, ligaments loosen, skin thins. Simulated image'),
+        chips([T('1 ขมับตอบ', '1 Hollow temple'), T('2 ร่องใต้ตา', '2 Tear trough'), T('3 แก้มแฟบ', '3 Flat cheek'), T('4 ร่องแก้ม', '4 Nasolabial fold'), T('5 ร่องมุมปาก', '5 Marionette line'), T('6 เหนียง กรอบหน้าไม่ชัด', '6 Jowl, soft jawline')], 'line'))}
+      ${pic(map, T('แก้ให้ตรงชั้น', 'Treat the right layer'), T('ปัญหาอยู่ชั้นไหน ใช้เครื่องมือของชั้นนั้น', 'Use the tool that works at the layer where the problem is'), `<p>${T('กระดูกอยู่ลึกกว่าภาพนี้ ฟิลเลอร์ชั้นลึกวางบนกระดูกเพื่อคืนโครงหน้า', 'Bone lies deeper than this picture shows. Deep filler is placed on bone to restore facial structure.')}</p>`, 'narrow')}</div>`)
+  + sec(T('ฟิลเลอร์ กับ สารกระตุ้นคอลลาเจน', 'Filler versus biostimulator'), '', `<div class="grid g2">
+      ${pic(chart, T('เห็นผลคนละจังหวะ', 'Results come at different times'), T('ภาพจำลอง ผลจริงต่างกันตามชนิดและแต่ละคน', 'Schematic. Real results vary by product and person'))}
+      <div class="sec">${facts([
+        [T('ฟิลเลอร์ HA', 'HA filler'), T('เห็นผลทันที ปั้นรูปทรงได้ สลายออกได้ถ้าไม่พอใจ', 'Immediate result, can be shaped, can be dissolved if you are not happy')],
+        [T('สารกระตุ้นคอลลาเจน', 'Biostimulator'), T('เห็นผล 1–3 เดือน ดูเป็นธรรมชาติ อยู่นาน แต่สลายออกไม่ได้', 'Results in 1–3 months, natural-looking and long-lasting, but cannot be dissolved')],
+        [T('2–3 ครั้ง', '2–3 sessions'), T('สารกระตุ้นคอลลาเจนหลายตัวฉีดห่างกัน 4–8 สัปดาห์', 'For many biostimulators, injected 4–8 weeks apart')],
+        [T('ใช้ร่วมกันได้', 'Can be combined'), T('ฟิลเลอร์สร้างโครง สารกระตุ้นเติมเนื้อและคุณภาพผิว', 'Filler builds structure, biostimulator adds tissue and skin quality')]])}</div></div>`)
+  + sec(T('สารกระตุ้นคอลลาเจนทำงานอย่างไร', 'How a biostimulator works'), T('อาศัยกระบวนการซ่อมแซมของร่างกาย (Wound healing response)', 'It relies on the body\'s own repair process (wound healing response)'), `<div class="grid g3">
+      ${pic(im('wh_b1.jpg'), T('วันฉีด', 'Injection day'), T('ระยะอักเสบ · Inflammation', 'Inflammation phase'), `<p>${T('เม็ดสารขนาดเล็กอยู่ในเจลหรือน้ำที่พาเข้าไป ปริมาตรที่เห็นวันแรกมาจากส่วนนี้ ถ้าพาด้วยน้ำ ร่างกายดูดซึมออกในไม่กี่วัน หน้าจึงดูยุบลงก่อน ถ้าพาด้วยเจล เจลอยู่ราว 2–3 เดือน ระหว่างนั้นคอลลาเจนใหม่ขึ้นมาแทน', 'Tiny particles sit in the gel or water that carries them in. The volume seen on the first day comes from this carrier. A water carrier is absorbed within a few days, so the face looks flatter at first. A gel carrier lasts about 2–3 months, and new collagen replaces it during that time.')}</p>`)}
+      ${pic(im('wh_b2.jpg'), T('สัปดาห์ที่ 2–8', 'Weeks 2–8'), T('ระยะสร้างเนื้อเยื่อ · Proliferation', 'Proliferation phase'), `<p>${T('เม็ดเลือดขาวชนิดแมคโครฟาจเข้ามาล้อมเม็ดสาร แล้วเรียกไฟโบรบลาสต์มาสร้างคอลลาเจนใหม่ห่อรอบเม็ดสารแต่ละเม็ด', 'White blood cells called macrophages surround the particles and call in fibroblasts, which build new collagen around each particle.')}</p>`)}
+      ${pic(im('wh_b3.jpg'), T('เดือนที่ 3–6 ขึ้นไป', 'Months 3–6 and beyond'), T('ระยะปรับโครงสร้าง · Remodeling', 'Remodelling phase'), `<p>${T('เม็ดสารค่อย ๆ สลายไป เหลือคอลลาเจนของตัวเองที่เรียงตัวแน่นขึ้น ผลจึงอยู่ต่อแม้สารหมดแล้ว', 'The particles slowly break down, leaving your own collagen, which packs more tightly. So the result lasts even after the product is gone.')}</p>`)}</div>`)
+  + sec(T('เทียบสารกระตุ้นคอลลาเจนแต่ละแบรนด์', 'Biostimulator brands compared'), '', bioTable)
+  + sec(T('เทียบฟิลเลอร์ HA แต่ละรุ่น', 'HA filler ranges compared'), T('แต่ละแบรนด์มีหลายรุ่น เนื้อเจลต่างกันตามตำแหน่งที่ใช้', 'Each brand has several products, with gel texture matched to where it is used'), skuTable)
+  + sec(T('ฉีดตรงไหนได้บ้าง', 'Where it can be injected'), '', `<div class="grid g2">
+      ${pic(zones, T('ตำแหน่งที่ฉีดบ่อย', 'Common injection areas'), '', `<div class="chips">${lg(both, T('ฟิลเลอร์หรือสารกระตุ้นคอลลาเจน', 'Filler or biostimulator'))}${lg(ha, T('ฟิลเลอร์ HA เท่านั้น', 'HA filler only'))}</div>`
+        + chips([T('1 ขมับ', '1 Temple'), T('2 แก้ม', '2 Cheek'), T('3 ใต้ตา', '3 Tear trough'), T('4 ร่องแก้ม', '4 Nasolabial fold'), T('5 ริมฝีปาก', '5 Lips'), T('6 คาง', '6 Chin'), T('7 กรอบหน้า', '7 Jawline')], 'line'), 'narrow')}
+      <div class="sec">${facts([[T('2–7 วัน', '2–7 days'), T('บวม ช้ำ ได้ตามปกติ', 'Swelling and bruising are normal')], [T('2 สัปดาห์', '2 weeks'), T('งดนวดแรง ร้อนจัด และทำฟัน', 'Avoid firm massage, strong heat and dental work')]])}
+      <div class="note warn"><b>${T('อาการที่ต้องติดต่อแพทย์ทันที', 'Contact the doctor at once if you have')}</b> ${T('ปวดมากผิดปกติ ผิวซีดขาวหรือม่วงเป็นร่างแห ตามัวหรือมองไม่ชัด อาจเป็นสัญญาณของเส้นเลือดอุดตัน พบได้น้อยแต่ต้องแก้ไขเร็ว', 'unusually severe pain, skin turning pale white or mottled purple, or blurred vision. These can be signs of a blocked blood vessel, which is rare but needs fast treatment.')}</div></div></div>`);
+}});
+
+// ============================================================ 6. BOTULINUM TOXIN
+// live drawing: how much the muscle contracts decides how deep the skin folds
+const WR = { c: 0, age: 0, tx: 0, play: true, raf: 0, t0: 0, fat: null };
+function wrDraw() {
+  const svg = document.getElementById('wr-svg'); if (!svg) return;
+  const e = WR.c * (WR.tx ? 0.18 : 1), depth = 40 * e + (WR.age ? (WR.tx ? 5 : 10) : 0), k = 1 - 0.1 * e;
+  const folds = [208, 300, 392].map(x => 300 + (x - 300) * k);
+  const y = (x, base, d) => base + folds.reduce((s, f) => s + d * Math.exp(-(((x - f) / 15) ** 2)), 0);
+  let top = '', bot = '', botF = '';
+  for (let x = 30; x <= 570; x += 6) { top += `${x},${y(x, 60, depth).toFixed(1)} `; botF += `${x},${y(x, 76, depth * 0.94).toFixed(1)} `; }
+  for (let x = 570; x >= 30; x -= 6) bot += `${x},${y(x, 76, depth * 0.94).toFixed(1)} `;
+  if (!WR.fat) { const r = rng(21); WR.fat = ''; for (let i = 0; i < 46; i++) WR.fat += `<circle cx="${(30 + r() * 540).toFixed(0)}" cy="${(180 + r() * 26).toFixed(0)}" r="${(8 + r() * 6).toFixed(1)}" fill="#f8e2a4" stroke="#e3c377" stroke-width=".8"/>`; }
+  let fib = '';
+  [98, 118, 140].forEach((b, i) => { let p = ''; for (let x = 30; x <= 570; x += 10) p += `${x},${(y(x, b, depth * [0.5, 0.28, 0.12][i]) + Math.sin(x / 14 + i) * 2.5).toFixed(1)} `; fib += `<polyline points="${p}" fill="none" stroke="#eab4bd" stroke-width="2"/>`; });
+  let thin = '', strands = '';
+  folds.forEach(f => { const yy = y(f, 76, depth * 0.94);
+    if (WR.age) thin += `<ellipse cx="${f}" cy="${yy + 12}" rx="13" ry="12" fill="#fdeef0"/>`;
+    strands += `<line x1="${f}" y1="${yy + 2}" x2="${300 + (f - 300) * (1 - 0.3 * e)}" y2="${222 - 15 * (1 + 0.5 * e) + 15}" stroke="#c9a4a8" stroke-width="2"/>`; });
+  const mw = 440 * (1 - 0.3 * e), mh = 30 * (1 + 0.5 * e), mx = 300 - mw / 2, my = 240 - mh / 2;
+  let stri = ''; for (let i = 1; i < 24; i++) { const sx = mx + mw * i / 24; stri += `<line x1="${sx.toFixed(1)}" x2="${sx.toFixed(1)}" y1="${my + 4}" y2="${my + mh - 4}" stroke="#a84640" stroke-width="1.2" opacity=".6"/>`; }
+  const arrows = e > 0.04 ? `<g fill="none" stroke="#9c3f3a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="${Math.min(1, e * 1.6).toFixed(2)}"><path d="M${mx - 44} 240h30m-9-8l9 8-9 8"/><path d="M${mx + mw + 44} 240h-30m9-8l-9 8 9 8"/></g>` : '';
+  let pulses = '';
+  if (!WR.tx) for (let i = 0; i < 3; i++) { const ph = ((WR.t0 / 420 + i / 3) % 1); pulses += `<circle cx="300" cy="${(298 - ph * (298 - my - mh)).toFixed(1)}" r="4" fill="#fff3b0" stroke="#b8962e" opacity="${(WR.c * 0.9 + 0.05).toFixed(2)}"/>`; }
+  const block = WR.tx ? `<circle cx="300" cy="${my + mh + 14}" r="11" fill="#fff" stroke="#566a6e" stroke-width="3"/><path d="M293 ${my + mh + 7}l14 14" stroke="#566a6e" stroke-width="3"/>` : '';
+  const lab = (yy, t) => `<text x="36" y="${yy}" font-size="12" fill="#5d6f73">${t}</text>`;
+  svg.innerHTML = `<rect width="600" height="300" fill="#fff"/><polygon points="${botF} 570,172 30,172" fill="#f9d5da"/>${thin}${fib}
+    <rect x="30" y="170" width="540" height="46" fill="#f6dc98"/>${WR.fat}${strands}
+    <polygon points="${top}${bot}" fill="#f3b7a4" stroke="#d98b7b" stroke-width="1.2"/>
+    <path d="M300 300V${my + mh}" stroke="#e0b83a" stroke-width="6" stroke-linecap="round"/>${pulses}
+    <rect x="${mx.toFixed(1)}" y="${my.toFixed(1)}" width="${mw.toFixed(1)}" height="${mh.toFixed(1)}" rx="${(mh / 2).toFixed(1)}" fill="#c9544e" stroke="#9c3f3a" stroke-width="1.5"/>${stri}${arrows}${block}
+    ${lab(132, T('หนังแท้', 'Dermis'))}${lab(200, T('ไขมัน', 'Fat'))}${lab(276, T('กล้ามเนื้อ', 'Muscle'))}<text x="312" y="294" font-size="12" fill="#5d6f73">${T('เส้นประสาท', 'Nerve')}</text>`;
+  const out = document.getElementById('wr-out'); if (out) out.textContent = Math.round(WR.c * 100) + '%';
+  const dep = document.getElementById('wr-depth'); if (dep) dep.style.width = Math.min(100, depth / 50 * 100).toFixed(0) + '%';
+}
+function wrMsg() {
+  const m = document.getElementById('wr-msg'); if (!m) return;
+  m.textContent = WR.tx
+    ? (WR.age ? T('ผิวไม่ถูกพับซ้ำอีก ร่องที่ค้างอยู่จึงค่อย ๆ ตื้นขึ้น ร่องที่ลึกมากอาจต้องเสริมฟิลเลอร์หรือเลเซอร์', 'The skin is no longer folded again and again, so the lasting crease slowly becomes shallower. A very deep crease may also need filler or laser.')
+               : T('สมองยังสั่งเหมือนเดิม แต่สัญญาณไปไม่ถึงกล้ามเนื้อ กล้ามเนื้อจึงหดได้น้อย ผิวแทบไม่พับ', 'The brain still sends the same command, but the signal does not reach the muscle. The muscle contracts only a little, so the skin barely folds.'))
+    : (WR.age ? T('ผิวถูกพับที่เดิมซ้ำหลายปี คอลลาเจนตรงรอยพับบางลง ร่องจึงค้างอยู่แม้หน้านิ่ง', 'The skin has been folded in the same place for years. The collagen under the fold has thinned, so a crease stays even when the face is at rest.')
+               : T('ริ้วรอยขึ้นเฉพาะตอนกล้ามเนื้อหด ยิ่งหดแรง ยิ่งพับลึก พอคลายผิวก็กลับมาเรียบ', 'Lines appear only while the muscle contracts. The stronger the contraction, the deeper the fold. When the muscle relaxes, the skin is smooth again.'));
+}
+function wrLoop(ts) {
+  if (!document.getElementById('wr-svg')) { WR.raf = 0; return; }
+  WR.t0 = ts;
+  if (WR.play) { WR.c = (1 - Math.cos(ts / 3400 * 2 * Math.PI)) / 2; const s = document.getElementById('wr-c'); if (s) s.value = Math.round(WR.c * 100); }
+  wrDraw(); WR.raf = requestAnimationFrame(wrLoop);
+}
+function wrInit() {
+  cancelAnimationFrame(WR.raf);
+  const g = (id) => document.getElementById(id), sync = () => {
+    g('wr-age0').setAttribute('aria-pressed', !WR.age); g('wr-age1').setAttribute('aria-pressed', !!WR.age);
+    g('wr-tx0').setAttribute('aria-pressed', !WR.tx); g('wr-tx1').setAttribute('aria-pressed', !!WR.tx);
+    g('wr-play').textContent = WR.play ? T('หยุด', 'Pause') : T('เล่น', 'Play'); wrMsg(); wrDraw(); };
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { WR.play = false; WR.c = 0.8; g('wr-c').value = 80; }
+  g('wr-c').addEventListener('input', (ev) => { WR.play = false; WR.c = ev.target.value / 100; sync(); });
+  g('wr-play').addEventListener('click', () => { WR.play = !WR.play; sync(); });
+  g('wr-age0').addEventListener('click', () => { WR.age = 0; sync(); }); g('wr-age1').addEventListener('click', () => { WR.age = 1; sync(); });
+  g('wr-tx0').addEventListener('click', () => { WR.tx = 0; sync(); }); g('wr-tx1').addEventListener('click', () => { WR.tx = 1; sync(); });
+  sync(); WR.raf = requestAnimationFrame(wrLoop);
+}
+B.push({ id: 'botox', name: ['โบทูลินัมท็อกซิน', 'Botulinum toxin'], after: wrInit, render() {
+  const anim = `<figure class="pic"><div class="plate noz"><svg id="wr-svg" viewBox="0 0 600 300" role="img" aria-label="${T('ภาพเคลื่อนไหว กล้ามเนื้อหดตัวทำให้ผิวพับ', 'Animation: muscle contraction folds the skin')}"></svg></div>
+    <figcaption class="cap"><h3>${T('กล้ามเนื้อหดแค่ไหน ผิวพับแค่นั้น', 'The more the muscle contracts, the more the skin folds')}</h3>
+      <div class="ctl"><button type="button" class="btn" id="wr-play">${T('หยุด', 'Pause')}</button><label for="wr-c">${T('แรงหดตัวของกล้ามเนื้อ', 'Contraction strength')}</label><input type="range" id="wr-c" min="0" max="100" value="0"><output id="wr-out" for="wr-c">0%</output></div>
+      <div class="ctl"><span class="lbl">${T('ความลึกของริ้วรอย', 'Depth of the line')}</span><span class="meter"><i id="wr-depth"></i></span></div>
+      <div class="ctl"><span class="seg" role="group"><button type="button" id="wr-age0">${T('ผิวอายุน้อย', 'Young skin')}</button><button type="button" id="wr-age1">${T('ขยับซ้ำมาหลายปี', 'After years of movement')}</button></span>
+        <span class="seg" role="group"><button type="button" id="wr-tx0">${T('ก่อนฉีด', 'Before injection')}</button><button type="button" id="wr-tx1">${T('หลังฉีด', 'After injection')}</button></span></div>
+      <p id="wr-msg" class="big" style="font-weight:400;font-size:.95rem"></p></figcaption></figure>`;
+  const tox = [
+    ['Botox', 'Allergan (AbbVie)', 'OnabotulinumtoxinA', T('ไอร์แลนด์ (บริษัทสหรัฐฯ)', 'Ireland (US company)'), T('900 kDa มีโปรตีนห่อหุ้ม', '900 kDa, with complexing proteins'), '1', T('ตัวต้นแบบ มีงานวิจัยมากที่สุด', 'The original, with the most research')],
+    ['Dysport', 'Ipsen · Galderma', 'AbobotulinumtoxinA', T('สหราชอาณาจักร', 'United Kingdom'), T('มีโปรตีนห่อหุ้ม', 'With complexing proteins'), T('ราว 2.5–3', 'About 2.5–3'), T('อาจกระจายตัวกว้างกว่า ขึ้นกับขนาดยาและการผสม อาจออกฤทธิ์เร็วกว่าเล็กน้อย', 'May spread more widely, depending on dose and dilution. May start working slightly sooner')],
+    ['Xeomin', 'Merz', 'IncobotulinumtoxinA', T('เยอรมนี', 'Germany'), T('150 kDa ไม่มีโปรตีนห่อหุ้ม', '150 kDa, no complexing proteins'), '1', T('โปรตีนแปลกปลอมน้อยที่สุด โอกาสดื้อยาต่ำ', 'Least foreign protein, low risk of resistance')],
+    ['Nabota', 'Daewoong', 'PrabotulinumtoxinA', T('เกาหลีใต้', 'South Korea'), T('900 kDa มีโปรตีนห่อหุ้ม', '900 kDa, with complexing proteins'), '1', T('ผ่าน US FDA ในชื่อ Jeuveau', 'Approved by the US FDA as Jeuveau')],
+    ['Aestox', 'Hugel', 'LetibotulinumtoxinA', T('เกาหลีใต้', 'South Korea'), T('900 kDa มีโปรตีนห่อหุ้ม', '900 kDa, with complexing proteins'), '1', T('ตัวยาเดียวกับ Botulax และ Letybo ของ Hugel ราคาเข้าถึงง่าย', 'Same drug as Botulax and Letybo from Hugel. More affordable')],
+  ];
+  const toxTable = `<div class="scroll"><table><thead><tr><th>${T('แบรนด์', 'Brand')}</th><th>${T('ชื่อยา', 'Drug name')}</th><th>${T('ผลิตที่', 'Made in')}</th><th>${T('โมเลกุล', 'Molecule')}</th><th class="c">${T('ยูนิตเทียบ Botox 1 ยูนิต', 'Units per 1 Botox unit')}</th><th>${T('จุดสังเกต', 'Notes')}</th></tr></thead><tbody>
+    ${tox.map(([a, m, g, c, k, u, n]) => `<tr><td><b>${a}</b><small>${m}</small></td><td>${g}</td><td>${c}</td><td>${k}</td><td class="c">${u}</td><td>${n}</td></tr>`).join('')}</tbody></table></div>
+    <p class="credit">${T('ทุกแบรนด์เป็นโบทูลินัมท็อกซินชนิดเอ ออกฤทธิ์แบบเดียวกันและอยู่ได้ราว 3–4 เดือนใกล้เคียงกัน ยูนิตของแต่ละแบรนด์วัดคนละวิธี จึงใช้แทนกันตรง ๆ ไม่ได้ ตัวเลขเป็นค่าที่ใช้เทียบโดยประมาณ', 'All are botulinum toxin type A, work the same way and last a similar 3–4 months. Each brand measures its units differently, so units cannot be swapped one for one. The ratios shown are approximate.')}</p>`;
+  return head(T('โบทูลินัมท็อกซิน', 'Botulinum toxin'), T('ยากั้นสัญญาณจากเส้นประสาทไปยังกล้ามเนื้อที่ฉีด กล้ามเนื้อจึงคลายตัวชั่วคราว ริ้วรอยที่เกิดจากการขยับหน้าจึงเรียบลง ผลอยู่ราว 3–4 เดือน', 'The drug blocks the signal from the nerve to the injected muscle, so the muscle relaxes temporarily and lines caused by facial movement smooth out. The effect lasts about 3–4 months.'))
+  + sec(T('ริ้วรอยเกิดจากอะไร', 'What causes lines'), T('เลื่อนแถบเพื่อปรับแรงหดตัว', 'Drag the slider to change the contraction'), `<div class="grid g2">${anim}
+      <div class="sec">${facts([
+        [T('ริ้วรอยตอนขยับ', 'Dynamic lines'), T('ขึ้นเฉพาะตอนกล้ามเนื้อหด โบทูลินัมท็อกซินได้ผลดี', 'Show only while the muscle contracts. Botulinum toxin works well')],
+        [T('ริ้วรอยถาวร', 'Static lines'), T('ค้างอยู่แม้หน้านิ่ง ดีขึ้นบางส่วน อาจต้องเสริมฟิลเลอร์หรือเลเซอร์', 'Stay even when the face is at rest. Improve partly. Filler or laser may be added')],
+        [T('เริ่มก่อนร่องลึก', 'Start before lines deepen'), T('ผิวถูกพับน้อยลง จึงชะลอการเกิดร่องถาวร', 'The skin folds less, which slows the formation of static lines')]])}</div></div>
+      <div class="grid g3">
+        ${pic(im('wr2.jpg'), T('กล้ามเนื้อคลาย ผิวเรียบ', 'Muscle relaxed, skin smooth'), T('ผิวอายุน้อย ขณะหน้านิ่ง', 'Young skin at rest'))}
+        ${pic(im('wr1.jpg'), T('กล้ามเนื้อหด ผิวพับ', 'Muscle contracts, skin folds'), T('ริ้วรอยตอนขยับ', 'Dynamic line'))}
+        ${pic(im('wr3.jpg'), T('พับซ้ำหลายปี ร่องค้างแม้หน้านิ่ง', 'Years of folding leave a crease at rest'), T('ริ้วรอยถาวร คอลลาเจนใต้รอยพับบางลง', 'Static line. Collagen under the fold has thinned'))}</div>`)
+  + sec(T('ยาออกฤทธิ์ที่ไหน', 'Where the drug acts'), T('ที่รอยต่อระหว่างปลายประสาทกับกล้ามเนื้อ', 'At the junction between the nerve ending and the muscle'), `<div class="grid g2">
+      ${pic(im('nmj1.jpg') + NMJ1(), T('ปกติ: ปลายประสาทปล่อยสารสื่อประสาท กล้ามเนื้อหด', 'Normal: the nerve ending releases its chemical messenger and the muscle contracts'), T('สารสื่อประสาทชื่อ Acetylcholine', 'The messenger is called acetylcholine'))}
+      ${pic(im('nmj2.jpg') + NMJ2(), T('หลังฉีด: ถุงสารสื่อประสาทปล่อยไม่ได้ กล้ามเนื้อคลาย', 'After injection: the messenger vesicles cannot release, so the muscle relaxes'), T('ยาตัดโปรตีน SNAP-25 ที่ใช้เชื่อมถุงกับผนังเซลล์', 'The drug cuts SNAP-25, the protein that joins the vesicles to the cell membrane'))}</div>`
+      + tl([
+        [T('ยาเข้าปลายประสาท', 'Drug enters the nerve ending'), T('ภายในไม่กี่ชั่วโมง', 'Within a few hours')],
+        [T('ตัดโปรตีน SNAP-25', 'Cuts SNAP-25'), T('ถุงสารสื่อประสาทปล่อยไม่ได้', 'Messenger vesicles cannot release')],
+        [T('กล้ามเนื้อคลาย', 'Muscle relaxes'), T('เห็นผลวันที่ 3–7 เต็มที่ 2 สัปดาห์', 'Results from days 3–7, full effect at 2 weeks')],
+        [T('ปลายประสาทซ่อมตัวเอง', 'The nerve ending repairs itself'), T('สร้างโปรตีนใหม่ กล้ามเนื้อกลับมาทำงานใน 3–4 เดือน', 'New protein is made and the muscle works again in 3–4 months'), 1]]))
+  + sec(T('ฉีดตรงไหน', 'Where it is injected'), '', `<div class="grid g2">
+      ${pic(pair('f_lines.jpg', 'f_base.jpg') + pin(25, 6, T('ริ้วรอยตอนขยับหน้า', 'Lines with movement')) + pin(75, 6, T('ตำแหน่งที่ฉีด', 'Injection areas'))
+          + np(50 + (FP.forehead[0] + 12) / 2, FP.forehead[1], 1) + np(50 + FP.glab[0] / 2, FP.glab[1] - 1, 2) + np(50 + (FP.crow[0] + 4) / 2, FP.crow[1], 3) + np(50 + FP.mass[0] / 2, FP.mass[1], 4) + np(50 + FP.chin[0] / 2, FP.chin[1] - 1, 5),
+        T('ตำแหน่งที่ฉีดบ่อย', 'Common injection areas'), T('ภาพจำลอง', 'Simulated image'), chips([T('1 หน้าผาก', '1 Forehead lines'), T('2 หว่างคิ้ว', '2 Frown lines'), T('3 หางตา', '3 Crow\'s feet'), T('4 กราม ลดขนาดกราม', '4 Jaw muscle, jaw slimming'), T('5 คาง', '5 Chin')], 'line')
+        + `<p>${T('อื่น ๆ: ยิ้มเห็นเหงือก มุมปากตก เส้นคอ เหงื่อออกมากที่รักแร้หรือมือ', 'Also: gummy smile, downturned corners of the mouth, neck bands, excessive sweating of the underarms or hands')}</p>`)}
+      <div class="sec">${facts([
+        [T('ลดกราม', 'Jaw slimming'), T('เห็นผล 4–6 สัปดาห์ อยู่ได้ 4–6 เดือน', 'Results in 4–6 weeks, lasting 4–6 months')],
+        [T('ฉีดซ้ำ', 'Repeat injections'), T('ห่างกันอย่างน้อย 3 เดือน ลดโอกาสดื้อยา', 'At least 3 months apart to lower the risk of resistance')]])}
+      <div class="note">${T('4 ชั่วโมงแรก ไม่นวดหรือกดบริเวณที่ฉีด ไม่นอนราบ และงดออกกำลังกายหนักกับซาวน่า 24 ชั่วโมง ผลข้างเคียงที่อาจพบ เช่น ช้ำ หรือคิ้วและหนังตาตกชั่วคราว', 'For the first 4 hours, do not massage or press on the injected area and do not lie flat. Avoid strenuous exercise and saunas for 24 hours. Possible side effects include bruising and temporary drooping of the brow or eyelid.')}</div></div></div>`)
+  + sec(T('เทียบแต่ละแบรนด์', 'Brands compared'), '', toxTable);
+}});
+// ============================================================ 7. SKIN BOOSTER
+B.push({ id: 'booster', name: ['สกินบูสเตอร์', 'Skin boosters'], render() {
+  let drops = '';
+  [70, 150, 235, 320, 400, 480, 565, 650, 720].forEach((x, i) => { const y = 205 + (i % 3) * 22; drops += `<line x1="${x}" x2="${x}" y1="0" y2="${y - 12}" stroke="#8a979a" stroke-width="2.5"/><ellipse cx="${x}" cy="${y}" rx="17" ry="12" fill="#7fc4e8" stroke="#3f8fbd" stroke-width="2" opacity=".9"/>`; });
+  const overlay = `<svg class="over" viewBox="0 0 760 932" preserveAspectRatio="none">${drops}</svg>`;
+  const rows = [
+    [T('สกินบูสเตอร์ HA', 'HA skin booster'), 'Restylane Skinboosters, Volite, Profhilo', T('อุ้มน้ำไว้ในหนังแท้', 'Holds water in the dermis'), T('ผิวแห้ง หมอง ริ้วรอยตื้น', 'Dry, dull skin, fine lines')],
+    [T('โพลีนิวคลีโอไทด์', 'Polynucleotides'), 'PN, PDRN (Rejuran)', T('ช่วยผิวซ่อมแซมตัวเอง', 'Helps the skin repair itself'), T('ผิวบาง รอบดวงตา รูขุมขน', 'Thin skin, eye area, pores')],
+    [T('โบทูลินัมท็อกซินในชั้นผิว', 'Intradermal botulinum toxin'), T('ฉีดตื้นและเจือจาง', 'Injected shallow and diluted'), T('ลดการทำงานของต่อมไขมันและกล้ามเนื้อเล็ก ๆ', 'Reduces the activity of oil glands and tiny muscles'), T('ผิวมัน รูขุมขนกว้าง', 'Oily skin, enlarged pores')],
+    [T('เอ็กโซโซม และอื่น ๆ', 'Exosomes and others'), T('ส่วนใหญ่ใช้ทาหลังเลเซอร์หรือ MNRF', 'Mostly applied after laser or MNRF'), T('งานวิจัยยังน้อย', 'Little research so far'), T('เป็นตัวเสริม', 'An add-on')],
+  ];
+  return head(T('สกินบูสเตอร์ ฟื้นฟูคุณภาพผิว', 'Skin boosters to restore skin quality'), T('ฉีดสารบำรุงเป็นหยดเล็ก ๆ ในชั้นหนังแท้ ช่วยเรื่องความชุ่มชื้น ความเนียน และรูขุมขน ไม่ได้ยกกระชับและไม่ได้เติมร่อง', 'Nourishing substances are injected as tiny droplets into the dermis to improve hydration, smoothness and pores. They do not lift or tighten, and they do not fill folds.'))
+  + sec(T('ฉีดที่ชั้นไหน', 'Which layer it goes into'), '', `<div class="grid g2">
+      ${pic(im('skin.jpg') + overlay + pin(50, 34, T('หยดเล็ก ๆ ในหนังแท้', 'Tiny droplets in the dermis')), T('ตื้นกว่าฟิลเลอร์', 'Shallower than filler'), T('ฟิลเลอร์ลงชั้นไขมันหรือบนกระดูก', 'Filler goes into the fat layer or onto bone'), '', 'narrow')}
+      <div class="sec">${facts([[T('3 ครั้ง', '3 sessions'), T('ห่างกันราว 4 สัปดาห์ แล้วดูแลต่อทุก 4–6 เดือน', 'About 4 weeks apart, then maintenance every 4–6 months')], [T('1–3 วัน', '1–3 days'), T('ตุ่มนูนตามจุดฉีด อาจมีช้ำ', 'Small bumps at the injection points, possible bruising')], [T('2–4 สัปดาห์', '2–4 weeks'), T('เริ่มเห็นผิวฉ่ำและเนียนขึ้น', 'Skin starts to look more hydrated and smoother')]])}
+      <div class="note">${T('เหมาะกับคนที่อยากให้ผิวดูดีขึ้นโดยรูปหน้าไม่เปลี่ยน ถ้าปัญหาหลักคือหย่อนหรือร่องลึก วิธีอื่นตรงจุดกว่า', 'Suits people who want better-looking skin without changing the shape of the face. If the main problem is sagging or deep folds, other treatments are a better fit.')}</div></div></div>`)
+  + sec(T('ชนิดของสาร', 'Types of product'), '', `<div class="scroll"><table><thead><tr><th>${T('ชนิด', 'Type')}</th><th>${T('ทำอะไร', 'What it does')}</th><th>${T('เหมาะกับ', 'Best for')}</th></tr></thead><tbody>
+      ${rows.map(([a, b, c, d]) => `<tr><td><b>${a}</b><small>${b}</small></td><td>${c}</td><td>${d}</td></tr>`).join('')}</tbody></table></div>`);
+}});
+
+// ============================================================ 8. DARK CIRCLES
+function eyeSvg(kind) {
+  let u = '';
+  if (kind === 'pig') u = `<ellipse cx="110" cy="100" rx="64" ry="19" fill="#8a5a3a" opacity=".55" filter="url(#bl-e${kind})"/>`;
+  if (kind === 'vas') u = `<ellipse cx="110" cy="100" rx="62" ry="18" fill="#6b5fa0" opacity=".45" filter="url(#bl-e${kind})"/><g fill="none" stroke="#6a52a8" stroke-width="1.2" opacity=".6"><path d="M66 96q20 10 40 2t40 4"/><path d="M84 106q14-6 26 0t26-2"/></g>`;
+  if (kind === 'hol') u = `<ellipse cx="98" cy="108" rx="46" ry="9" fill="#8c6a5a" opacity=".5" filter="url(#bl-e${kind})"/><path d="M52 82Q80 114 152 106" fill="none" stroke="#a87a66" stroke-width="2.2" stroke-linecap="round"/>`;
+  if (kind === 'bag') u = `<path d="M62 108Q110 134 158 108" fill="none" stroke="#8c6a5a" stroke-width="7" opacity=".5" filter="url(#bl-e${kind})"/><path d="M60 86Q110 80 160 86Q150 116 110 118Q70 116 60 86Z" fill="#fbe9dd" stroke="#d9b09c" stroke-width="1.5"/>`;
+  return `<svg viewBox="0 0 220 150" role="img"><defs><filter id="bl-e${kind}" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <rect width="220" height="150" fill="#f6dccb"/>${u}
+  <path d="M40 34Q110 8 180 34" fill="none" stroke="#3f322e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M50 62Q110 30 170 62Q110 88 50 62Z" fill="#fff" stroke="#6b5148" stroke-width="1.5"/><circle cx="110" cy="60" r="13" fill="#5a4338"/><circle cx="110" cy="60" r="6" fill="#1d1512"/>
+  <path d="M50 62Q110 30 170 62" fill="none" stroke="#3f322e" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+}
+B.push({ id: 'eyes', name: ['ใต้ตาคล้ำ', 'Dark circles'], render() {
+  const k = [
+    ['pig', T('คล้ำจากเม็ดสี', 'Pigment'), T('สีน้ำตาล', 'Brown'), [T('กันแดด', 'Sunscreen'), T('ยาทา', 'Creams'), T('เลเซอร์เม็ดสี', 'Pigment laser')]],
+    ['vas', T('ผิวบาง เห็นเส้นเลือด', 'Thin skin, visible vessels'), T('สีม่วงอมฟ้า', 'Blue-purple'), [T('สกินบูสเตอร์ PN', 'PN skin booster'), T('เลเซอร์เส้นเลือด', 'Vascular laser'), T('ผลจำกัด', 'Limited results')]],
+    ['hol', T('ร่องใต้ตาลึก', 'Deep tear trough'), T('เป็นเงา ไม่ใช่สีผิว', 'A shadow, not skin colour'), [T('ฟิลเลอร์ HA ใต้ตา', 'HA filler in the tear trough')]],
+    ['bag', T('ถุงใต้ตา', 'Eye bags'), T('ไขมันนูน เกิดเงาข้างใต้', 'Bulging fat casts a shadow below'), [T('ผ่าตัดถุงใต้ตา', 'Lower eyelid surgery'), T('ฟิลเลอร์ช่วยพรางถ้าเป็นน้อย', 'Filler can disguise mild cases')]],
+  ];
+  return head(T('ใต้ตาคล้ำ', 'Dark circles'), T('ใต้ตาคล้ำมี 4 สาเหตุ แต่ละสาเหตุรักษาคนละวิธี และคนส่วนใหญ่มีมากกว่าหนึ่งสาเหตุ', 'Dark circles have four causes, each treated differently, and most people have more than one.'))
+  + sec(T('4 สาเหตุ', 'Four causes'), '', `<div class="grid g4">${k.map(([id, a, b, c]) => pic(eyeSvg(id), a, b, chips(c))).join('')}</div>`)
+  + sec(T('แยกสาเหตุอย่างไร', 'How to tell them apart'), '', facts([
+      [T('ดึงผิวใต้ตาให้ตึง', 'Stretch the under-eye skin'), T('สีน้ำตาลยังอยู่เท่าเดิม คือเม็ดสี ถ้าเห็นสีม่วงชัดขึ้น คือผิวบางและเส้นเลือด', 'If the brown stays the same, it is pigment. If purple shows more clearly, it is thin skin and blood vessels')],
+      [T('ส่องไฟจากด้านหน้า', 'Shine a light from the front'), T('ความคล้ำหายไป คือเงาจากร่องหรือถุงใต้ตา', 'If the darkness disappears, it is a shadow from a tear trough or an eye bag')],
+      [T('เหลือบตามองขึ้น', 'Look upwards'), T('ถุงใต้ตานูนชัดขึ้น คือไขมัน', 'If the eye bag bulges more, it is fat')]]))
+  + `<div class="note">${T('นอนน้อย ภูมิแพ้ และการขยี้ตา ทำให้ทุกแบบแย่ลง ผิวใต้ตาบางมาก จึงเริ่มจากวิธีที่เบาที่สุดก่อน', 'Lack of sleep, allergies and rubbing the eyes make every type worse. Under-eye skin is very thin, so we start with the gentlest option.')}</div>`;
+}});
+
+// ============================================================ 9. LASER HAIR REMOVAL
+function hairCycle() {
+  const r = rng(5); let fat = '';
+  for (let i = 0; i < 60; i++) fat += `<circle cx="${(r() * 600).toFixed(0)}" cy="${(192 + r() * 48).toFixed(0)}" r="${(7 + r() * 6).toFixed(1)}" fill="#f8e2a4" stroke="#e3c377" stroke-width=".8"/>`;
+  const fol = (x, depth, w, hairW, shade, beam) => `${beam ? `<rect x="${x - 26}" y="0" width="52" height="${depth + 6}" fill="#e2463f" opacity=".16"/><circle cx="${x}" cy="${depth}" r="26" fill="#e2463f" opacity=".35"/>` : ''}
+    <path d="M${x - w / 2} 50V${depth - 8}Q${x} ${depth + 20} ${x + w / 2} ${depth - 8}V50Z" fill="#f8c9bb" stroke="#d98b7b"/>
+    <path d="M${x} ${depth - 2}V4" stroke="${shade}" stroke-width="${hairW}" stroke-linecap="round"/><ellipse cx="${x}" cy="${depth - 2}" rx="${hairW * 1.5}" ry="${hairW * 1.8}" fill="${shade}"/>`;
+  return `<svg viewBox="0 0 600 240" role="img"><rect width="600" height="240" fill="#fff"/><rect y="40" width="600" height="150" fill="#f9d5da"/><rect y="186" width="600" height="54" fill="#f6dc98"/>${fat}
+  <rect y="40" width="600" height="14" fill="#f3b7a4" stroke="#d98b7b"/>
+  ${fol(100, 200, 20, 6, '#2e231f', true)}${fol(300, 150, 16, 4.5, '#5a4338', false)}${fol(500, 112, 14, 3.5, '#7a6258', false)}</svg>`;
+}
+function hairBars() {
+  const v = [100, 80, 63, 49, 38, 29, 22], W = 560, H = 250, L = 46, Bt = 40, Tp = 18, bw = 46, gap = (W - L - 16 - bw * 7) / 6;
+  const Y = (p) => H - Bt - p / 100 * (H - Tp - Bt);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img"><rect width="${W}" height="${H}" fill="#fff"/>`;
+  [0, 50, 100].forEach(p => { s += `<line x1="${L}" x2="${W - 16}" y1="${Y(p)}" y2="${Y(p)}" stroke="#e6ecea"/><text x="${L - 8}" y="${Y(p) + 4}" text-anchor="end" font-size="12" fill="#5d6f73">${p}%</text>`; });
+  v.forEach((p, i) => { const x = L + i * (bw + gap); s += `<rect x="${x}" y="${Y(p)}" width="${bw}" height="${Y(0) - Y(p)}" rx="4" fill="${i ? '#0e6b67' : '#9aa8ab'}"/><text x="${x + bw / 2}" y="${Y(0) + 18}" text-anchor="middle" font-size="12" fill="#5d6f73">${i ? i : T('ก่อน', 'Before')}</text>`; });
+  return s + `<text x="${(L + W - 16) / 2}" y="${H - 4}" text-anchor="middle" font-size="12" fill="#5d6f73">${T('ครั้งที่ทำ', 'Session number')}</text></svg>`;
+}
+B.push({ id: 'hair', name: ['เลเซอร์กำจัดขน', 'Laser hair removal'], render() {
+  return head(T('เลเซอร์กำจัดขน', 'Laser hair removal'), T('เลเซอร์ทำลายรากขนผ่านเม็ดสีในเส้นขน และได้ผลเฉพาะขนที่อยู่ในระยะเติบโต จึงต้องทำหลายครั้ง', 'The laser destroys the hair root through the pigment in the hair, and it works only on hairs in the growth phase, so several sessions are needed.'))
+  + sec(T('ขนมี 3 ระยะ', 'Hair grows in three phases'), T('แต่ละครั้งมีขนในระยะเติบโตเพียงบางส่วน', 'At each session, only some hairs are in the growth phase'),
+      pic(hairCycle() + pin(16.7, 8, T('เลเซอร์ได้ผล', 'Laser works'), 'sm') + pin(50, 8, T('ได้ผลน้อย', 'Little effect'), 'sm') + pin(83.3, 8, T('ได้ผลน้อย', 'Little effect'), 'sm') + pin(16.7, 93, T('ระยะเติบโต', 'Growth'), 'sm') + pin(50, 93, T('ระยะหยุดโต', 'Transition'), 'sm') + pin(83.3, 93, T('ระยะพัก', 'Rest'), 'sm'),
+        T('ขนระยะเติบโตมีเม็ดสีมากและติดกับรากขน', 'Growing hair is rich in pigment and attached to the root'), T('ความร้อนจึงส่งไปถึงรากขนได้', 'So the heat reaches the root')))
+  + sec(T('ต้องทำกี่ครั้ง', 'How many sessions'), '', `<div class="grid g2">
+      ${pic(hairBars(), T('ขนลดลงทีละครั้ง', 'Less hair after each session'), T('ภาพจำลอง ผลจริงต่างกันตามสีขน สีผิว และตำแหน่ง', 'Schematic. Results vary with hair colour, skin tone and body area'))}
+      <div class="sec">${facts([[T('6–8 ครั้ง', '6–8 sessions'), T('ใบหน้าห่างกัน 4–6 สัปดาห์ ลำตัวและขา 6–8 สัปดาห์', 'Face 4–6 weeks apart, body and legs 6–8 weeks apart')], [T('ขนลดลงระยะยาว', 'Long-term reduction'), T('ขนที่เหลือเส้นเล็กและบางลง อาจเก็บงานปีละ 1–2 ครั้ง', 'Remaining hair is finer and thinner. Touch-ups may be needed 1–2 times a year')], [T('ขนขาว เทา ทอง', 'White, grey, blond hair'), T('ไม่มีเม็ดสีพอ เลเซอร์ไม่ได้ผล', 'Not enough pigment, so the laser does not work')]])}
+      <div class="note">${T('ก่อนทำ 4 สัปดาห์ โกนได้ แต่ไม่ถอนและไม่แว็กซ์ เพราะต้องเหลือรากขนไว้รับเลเซอร์ งดตากแดดและผิวแทนก่อนและหลังทำ ผิวสีเข้มใช้เลเซอร์ Nd:YAG 1064 nm ปลอดภัยกว่า', 'For 4 weeks before treatment, shaving is fine but do not pluck or wax, because the root must stay in place to take up the laser. Avoid sun exposure and tanning before and after treatment. For darker skin, the Nd:YAG 1064 nm laser is safer.')}</div></div></div>`);
+}});
+
+// ============================================================ 10. DOWNTIME PLANNER
+B.push({ id: 'plan', name: ['พักฟื้นและวางแผน', 'Downtime planner'], render() {
+  const rows = [
+    [T('โบทูลินัมท็อกซิน', 'Botulinum toxin'), 0, T('ไม่มี', 'None'), T('3–7 วัน', '3–7 days'), T('ทุก 3–4 เดือน', 'Every 3–4 months')],
+    ['HIFU, Monopolar RF', 0, T('ไม่มี', 'None'), T('2–3 เดือน', '2–3 months'), T('ปีละครั้ง', 'Once a year')],
+    [T('เลเซอร์กำจัดขน', 'Laser hair removal'), 0, T('ไม่มี', 'None'), T('หลัง 2–3 ครั้ง', 'After 2–3 sessions'), T('6–8 ครั้ง', '6–8 sessions')],
+    [T('เลเซอร์โทนนิ่ง พิโคแฟรกชั่นนัล', 'Laser toning, fractional pico'), 1, T('แดง 1 วัน', 'Redness 1 day'), T('ค่อย ๆ ดีขึ้น', 'Gradual improvement'), T('4–6 ครั้งขึ้นไป', '4–6 sessions or more')],
+    [T('สกินบูสเตอร์', 'Skin booster'), 2, T('ตุ่มนูน 1–3 วัน', 'Bumps 1–3 days'), T('2–4 สัปดาห์', '2–4 weeks'), T('3 ครั้ง', '3 sessions')],
+    [T('เข็มคลื่นวิทยุ MNRF', 'Microneedling RF'), 2, T('แดง 1–3 วัน', 'Redness 1–3 days'), T('1–3 เดือน', '1–3 months'), T('3 ครั้ง', '3 sessions')],
+    [T('สารกระตุ้นคอลลาเจน', 'Biostimulator'), 3.5, T('บวม ช้ำ 2–5 วัน', 'Swelling, bruising 2–5 days'), T('1–3 เดือน', '1–3 months'), T('2–3 ครั้ง', '2–3 sessions')],
+    [T('ลอกผิวด้วยกรดแบบตื้น', 'Superficial chemical peel'), 4, T('ผิวลอก 3–5 วัน', 'Peeling 3–5 days'), T('1–2 สัปดาห์', '1–2 weeks'), T('4–6 ครั้ง', '4–6 sessions')],
+    [T('ฟิลเลอร์ HA', 'HA filler'), 4.5, T('บวม ช้ำ 2–7 วัน', 'Swelling, bruising 2–7 days'), T('ทันที', 'Immediate'), T('ทุก 6–18 เดือน', 'Every 6–18 months')],
+    [T('เลเซอร์กระ กระแดด', 'Laser for freckles, solar lentigo'), 6, T('สะเก็ด 5–7 วัน', 'Crusts 5–7 days'), T('หลังสะเก็ดหลุด', 'After the crusts fall off'), T('1–2 ครั้ง', '1–2 sessions')],
+    [T('เลเซอร์เจาะเป็นรู CO₂', 'Fractional CO₂ laser'), 6, T('แดง ตกสะเก็ด 5–7 วัน', 'Redness, crusting 5–7 days'), T('1–3 เดือน', '1–3 months'), T('3–5 ครั้ง', '3–5 sessions')],
+    [T('ตัดพังผืด Subcision', 'Subcision'), 10, T('บวม ช้ำ 1–2 สัปดาห์', 'Swelling, bruising 1–2 weeks'), T('1–3 เดือน', '1–3 months'), T('1–3 ครั้ง', '1–3 sessions')],
+    [T('เลเซอร์ลอกผิวทั้งแผ่น', 'Fully ablative laser'), 14, T('แผลเปิด 1–2 สัปดาห์ แดงต่อได้อีกหลายสัปดาห์', 'Raw skin for 1–2 weeks, redness can last several more weeks'), T('3–6 เดือน', '3–6 months'), T('1–2 ครั้ง', '1–2 sessions')],
+  ];
+  const bar = (d) => d ? `<div class="bar" style="width:${(d / 14 * 100).toFixed(1)}%"></div>` : `<div class="bar zero"></div>`;
+  return head(T('พักฟื้นและวางแผนการรักษา', 'Downtime and treatment planning'), T('แต่ละหัตถการพักฟื้นไม่เท่ากันและเห็นผลไม่พร้อมกัน ถ้ามีงานสำคัญ ให้นับถอยหลังจากวันงาน', 'Each procedure has a different downtime and shows results at a different time. If you have an important event, count back from the date.'))
+  + sec(T('พักฟื้นกี่วัน', 'Days of downtime'), T('ความยาวแถบคือจำนวนวันโดยประมาณ', 'Bar length is the approximate number of days'), `<div class="scroll"><table><thead><tr><th>${T('หัตถการ', 'Procedure')}</th>
+      <th class="barcell">${T('พักฟื้น', 'Downtime')}<div class="axis"><span>0</span><span>${T('7 วัน', '7 days')}</span><span>${T('14 วัน', '14 days')}</span></div></th><th>${T('เริ่มเห็นผล', 'First results')}</th><th>${T('ทำกี่ครั้ง', 'Sessions')}</th></tr></thead><tbody>
+      ${rows.map(([a, d, dt, on, n]) => `<tr><td><b>${a}</b></td><td class="barcell">${bar(d)}<small>${dt}</small></td><td>${on}</td><td>${n}</td></tr>`).join('')}</tbody></table></div>`)
+  + sec(T('มีงานสำคัญ ทำล่วงหน้าเท่าไหร่', 'How far ahead of an important event'), '', tl([
+      [T('3 เดือนก่อน', '3 months before'), T('ยกกระชับด้วยเครื่อง สารกระตุ้นคอลลาเจน', 'Tightening devices, biostimulators')],
+      [T('4–6 สัปดาห์ก่อน', '4–6 weeks before'), T('ฟิลเลอร์ เลเซอร์ที่มีแผลหรือสะเก็ด', 'Filler, lasers that leave raw skin or crusts')],
+      [T('2 สัปดาห์ก่อน', '2 weeks before'), T('โบทูลินัมท็อกซิน สกินบูสเตอร์', 'Botulinum toxin, skin boosters')],
+      [T('สัปดาห์สุดท้าย', 'Final week'), T('ไม่ทำอะไรใหม่', 'Nothing new'), 1]]))
+  + sec(T('ดูแลหลังทำ', 'Aftercare'), '', facts([
+      [T('กันแดด', 'Sun protection'), T('สำคัญที่สุดหลังเลเซอร์ ลดโอกาสเกิดรอยดำ', 'The most important step after laser. Lowers the risk of dark marks')],
+      [T('ไม่แกะสะเก็ด', 'Do not pick crusts'), T('ปล่อยให้หลุดเอง', 'Let them fall off on their own')],
+      [T('แจ้งแพทย์ก่อนทำ', 'Tell the doctor before treatment'), T('ตั้งครรภ์ ยาที่กินอยู่ ประวัติคีลอยด์ เริม หรือแพ้ยาชา', 'Pregnancy, current medicines, a history of keloids or cold sores, or an allergy to anaesthetic')]]));
+}});
+
+// ---------- render + routing ----------
+const $ = (id) => document.getElementById(id);
+let current = B[0].id;
+function fromHash() { const h = location.hash.replace('#', ''); if (B.some(b => b.id === h)) current = h; }
+function render(scrollTop) {
+  document.documentElement.lang = LANG;
+  $('lang-th').setAttribute('aria-pressed', LANG === 'th'); $('lang-en').setAttribute('aria-pressed', LANG === 'en');
+  $('tabs').innerHTML = B.map(b => `<button type="button" data-id="${b.id}" aria-current="${b.id === current}">${T(b.name[0], b.name[1])}</button>`).join('');
+  const b = B.find(x => x.id === current);
+  $('board').innerHTML = b.render();
+  $('board').insertAdjacentHTML('beforeend', pager(b));
+  document.title = T(b.name[0], b.name[1]) + ' · Consult Atlas';
+  if (b.after) b.after();
+  document.querySelectorAll('#board table').forEach(t => {
+    const hs = [...t.querySelectorAll('thead th')].map(th => { const c = th.cloneNode(true); c.querySelectorAll('small,svg,.axis').forEach(n => n.remove()); return c.textContent.trim(); });
+    t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (i && hs[i]) td.dataset.label = hs[i]; }));
+  });
+  $('foot').textContent = T('ใช้ประกอบคำอธิบายของแพทย์ ไม่แทนการตรวจและวินิจฉัย ภาพวาดเป็นภาพจำลอง ไม่ได้ย่อตามสัดส่วนจริง ตัวเลขเป็นค่าโดยประมาณและต่างกันในแต่ละคน', 'A visual aid for the doctor\'s explanation, not a substitute for examination and diagnosis. Drawings are schematic and not to scale. Figures are approximate and vary between people.');
+  $('foot').insertAdjacentHTML('beforeend', '<div class="ver">Consult Atlas · หมอเฟิส · Ponthakorn Kaewkanha, MD · Version 2 · 17 Dec 2026</div>');
+  const tabs = $('tabs'), act = tabs.querySelector('[aria-current="true"]');
+  if (act) tabs.scrollLeft = act.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - act.offsetWidth) / 2;
+  if (scrollTop) window.scrollTo(0, 0);
+}
+$('tabs').addEventListener('click', (e) => { const t = e.target.closest('button[data-id]'); if (!t) return; current = t.dataset.id; if (location.hash !== '#' + current) { try { history.replaceState(null, '', '#' + current); } catch (err) { location.hash = current; } } render(true); });
+function setLang(l) { LANG = l; try { localStorage.setItem('consult-lang', l); } catch (e) {} render(false); }
+$('lang-th').addEventListener('click', () => setLang('th'));
+$('lang-en').addEventListener('click', () => setLang('en'));
+window.addEventListener('hashchange', () => { const before = current; fromHash(); if (current !== before) render(true); });
+
+// tap a plate to enlarge it
+const zoom = $('zoom');
+function closeZoom() { zoom.hidden = true; zoom.innerHTML = ''; }
+$('board').addEventListener('click', (e) => {
+  const p = e.target.closest('.plate'); if (!p || p.classList.contains('noz')) return;
+  const r = p.getBoundingClientRect(); let ratio = r.width / r.height;
+  const m = p.querySelector('.pair') ? null : p.querySelector('svg:not(.over),img:not(.over)');
+  if (m && m.tagName === 'IMG' && m.naturalWidth) ratio = m.naturalWidth / m.naturalHeight;
+  if (m && m.tagName.toLowerCase() === 'svg' && m.viewBox && m.viewBox.baseVal.width) ratio = m.viewBox.baseVal.width / m.viewBox.baseVal.height;
+  const w = Math.min(window.innerWidth - 24, (window.innerHeight - 90) * ratio, 1500);
+  const c = p.cloneNode(true); c.style.width = w + 'px'; c.removeAttribute('data-title');
+  c.querySelectorAll('[id]').forEach(n => { const o = n.id; n.id = o + '-z'; c.querySelectorAll(`[filter="url(#${o})"],[fill="url(#${o})"]`).forEach(u => { ['filter', 'fill'].forEach(a => { if (u.getAttribute(a) === `url(#${o})`) u.setAttribute(a, `url(#${o}-z)`); }); }); });
+  zoom.innerHTML = ''; zoom.appendChild(c);
+  const t = document.createElement('div'); t.className = 'ztitle'; t.textContent = p.dataset.title || ''; zoom.appendChild(t);
+  zoom.hidden = false;
+});
+zoom.addEventListener('click', closeZoom);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !zoom.hidden) closeZoom(); });
+
+// ---------- version 2: go to a board, pager, theme ----------
+function go(id) { if (!B.some(b => b.id === id)) return; current = id; if (location.hash !== '#' + id) { try { history.replaceState(null, '', '#' + id); } catch (err) { location.hash = id; } } render(true); }
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (!g) return; e.preventDefault(); go(g.dataset.go); });
+function pager(b) {
+  const i = B.indexOf(b); if (i < 1) return '';
+  const nm = (x) => T(x.name[0], x.name[1]), p = B[i - 1], n = B[i + 1];
+  return `<nav class="pager" aria-label="${T('หัวข้ออื่น', 'Other topics')}">${i > 1 ? `<button type="button" data-go="${p.id}"><b>‹</b> ${nm(p)}</button>` : ''}<button type="button" class="home" data-go="home">${T('ภาพรวมทุกหัวข้อ', 'All topics')}</button>${n ? `<button type="button" data-go="${n.id}">${nm(n)} <b>›</b></button>` : ''}</nav>`;
+}
+const THEME_ICON = { dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg>', light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"/></svg>' };
+function themeNow() { return document.documentElement.dataset.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+function paintTheme() { const t = themeNow(), b = $('theme'); b.innerHTML = THEME_ICON[t]; b.setAttribute('aria-label', t === 'dark' ? 'Light mode' : 'Dark mode'); }
+try { const s = localStorage.getItem('consult-theme'); if (s === 'dark' || s === 'light') document.documentElement.dataset.theme = s; } catch (e) {}
+try { const q = new URLSearchParams(location.search).get('theme'); if (q === 'dark' || q === 'light') document.documentElement.dataset.theme = q; } catch (e) {}
+$('theme').addEventListener('click', () => { const t = themeNow() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('consult-theme', t); } catch (e) {} paintTheme(); });
+paintTheme();
+
+fromHash();
+render(false);
+</script>
+
+</body></html>
+</body>
+</html>
