@@ -137,7 +137,7 @@ ol.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25p
 .hero{display:grid;gap:18px}
 @media (min-width:880px){.hero{grid-template-columns:1.1fr .9fr;align-items:center}}
 @media print{.bar,.nav,.prog,.toc{display:none}section.s{min-height:auto;page-break-inside:avoid}.rv{opacity:1;transform:none}}
-.stage{background:#f6f1e8}.sag{max-height:64vh}.sagwrap{background:#fbf7f0}.refs li:target{background:var(--acc2)}.fig .im:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.stage{background:#f6f1e8}.sag{max-height:64vh}.sagwrap{background:#fbf7f0}.fig.ai .im{background:#f6e9dc;text-align:center}.fig.ai img{width:auto;max-width:100%;max-height:74vh;margin:0 auto}.hero .fig.ai{margin:0}.hero .fig.ai img{max-height:70vh}.refs li:target{background:var(--acc2)}.fig .im:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
@@ -154,11 +154,11 @@ ol.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25p
    <p class="eyebrow rv">Consult Atlas · teaching deck for doctors</p>
    <h1 class="rv" style="--d:1">Under-eye:<br>anatomy and injection</h1>
    <p class="lead rv" style="--d:2">Layer by layer from skin to bone: what each layer is, where filler goes, where it never goes, and what to use when the problem is the skin itself.</p>
-   <div class="chips rv" style="--d:3"><span class="chip">For doctors</span><span class="chip">Real dissection and ultrasound images</span><span class="chip">Interactive section and 3D layers</span></div>
+   <div class="chips rv" style="--d:3"><span class="chip">For doctors</span><span class="chip">Real dissection and ultrasound images</span><span class="chip">Painted anatomy plates, layer by layer</span></div>
    <p class="small rv" style="--d:4">“SOV” in the brief is read here as SOOF (suborbicularis oculi fat). This deck supports supervised hands-on training and does not replace it. Contains cadaver dissection photographs.</p>
    <p class="foot rv" style="--d:5">หมอเฟิส · Ponthakorn Kaewkanha, MD · 19 Dec 2026 · Swipe, scroll or use the arrow keys</p>
   </div>
-  <div class="sagwrap rv" style="--d:2"><div data-sag="hero"></div></div>
+  <div class="rv" style="--d:2"><figure class="fig ai"><button class="im" aria-label="Enlarge image"><img decoding="async" src="img/ai-cutaway.jpg" width="1280" height="1608" alt="The lower lid and cheek opened from skin to bone."></button><figcaption><span class="tag d">AI illustration</span>The lower lid and cheek opened from skin to bone.<span class="cr">AI-generated painting (GPT Image 2.6 through Higgsfield), made to this deck’s written brief. Not a published figure. Simplified, not to scale.</span></figcaption></figure></div>
  </div>
 </section>
 
@@ -192,41 +192,34 @@ ol.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25p
  </div>
 </section>
 
-<section class="s" data-t="Interactive section: 8 layers" data-g="Anatomy">
+<section class="s" data-t="Layer by layer: 8 layers" data-g="Anatomy">
  <p class="eyebrow rv">Anatomy 2 · Layer by layer</p>
  <h2 class="rv" style="--d:1">Skin to bone in eight layers</h2>
  <div class="two">
   <div class="rv" style="--d:2">
-   <div class="sagwrap"><div data-sag="layers"></div></div>
-   <p class="small">Own schematic, sagittal section near the mid-pupillary line, anterior on the left. Not to scale. Tap a layer in the list or on the drawing.</p>
+   <figure class="fig ai"><button class="im" aria-label="Enlarge image"><img loading="lazy" decoding="async" src="img/ai-cutaway.jpg" width="1280" height="1608" alt="Right eye seen from the front (nose on your right), with a vertical window cut through the lower lid and cheek. Skin is on the right of the cut, bone on the left. Tap the picture to enlarge it."></button><figcaption><span class="tag d">AI illustration</span>Right eye seen from the front (nose on your right), with a vertical window cut through the lower lid and cheek. Skin is on the right of the cut, bone on the left. Tap the picture to enlarge it.<span class="cr">AI-generated painting (GPT Image 2.6 through Higgsfield), made to this deck’s written brief. Not a published figure. Simplified, not to scale.</span></figcaption></figure>
   </div>
   <div class="rv" style="--d:3">
    <ul class="lays" id="layList"></ul>
-   <div class="chips"><button class="chip" id="layAll" aria-pressed="true">Show all</button><button class="chip" id="layNext">Next layer →</button></div>
+   <div class="chips"><button class="chip" id="layAll" aria-pressed="true">Close all</button><button class="chip" id="layNext">Next layer →</button></div>
+   <p class="small">Tap a layer name to read what it means for injection. The superficial fat begins at the lid-cheek junction; on the lid, skin lies directly on muscle.</p>
   </div>
  </div>
 </section>
 
-<section class="s" data-t="3D: exploded layers" data-g="Anatomy">
+<section class="s" data-t="3D: front view and tissue block" data-g="Anatomy">
  <p class="eyebrow rv">Anatomy 3 · 3D view</p>
- <h2 class="rv" style="--d:1">Pull the layers apart</h2>
- <div class="two">
+ <h2 class="rv" style="--d:1">The same layers in 3D</h2>
+ <div class="two even">
   <div class="rv" style="--d:2">
-   <div class="stage" id="stage"><div class="stack" id="stack"></div></div>
-   <div class="ctl">
-    <label>Separate<input type="range" id="rGap" min="0" max="70" value="56" aria-label="Separate layers"></label>
-    <label>Turn<input type="range" id="rRz" min="-70" max="70" value="-24" aria-label="Turn"></label>
-    <label>Tilt<input type="range" id="rRx" min="0" max="75" value="62" aria-label="Tilt"></label>
-   </div>
+   <figure class="fig ai"><button class="im" aria-label="Enlarge image"><img loading="lazy" decoding="async" src="img/ai-frontal.jpg" width="1400" height="1400" alt="From the front, right eye: windows cut step by step through skin and muscle to the septum, orbital fat, orbital rim and SOOF. Medially the muscle is tied to the rim by the tear trough ligament."></button><figcaption><span class="tag d">AI illustration</span>From the front, right eye: windows cut step by step through skin and muscle to the septum, orbital fat, orbital rim and SOOF. Medially the muscle is tied to the rim by the tear trough ligament.<span class="cr">AI-generated painting (GPT Image 2.6 through Higgsfield), made to this deck’s written brief. Not a published figure. Simplified, not to scale.</span></figcaption></figure>
   </div>
   <div class="rv" style="--d:3">
-   <p class="small">Own illustration of a left eye seen from the front (nose on your left). Drag to turn. Tap a layer name to isolate it; “Peel” removes layers from the skin downward.</p>
-   <div class="chips" id="stackChips"></div>
-   <div class="chips"><button class="chip" id="bFront">Front view</button><button class="chip" id="b3d">3D view</button><button class="chip" id="bPeel">Peel one layer</button><button class="chip" id="bReset">Reset</button></div>
-   <div class="note" id="stackNote">Six sheets: skin, superficial fat, muscle, ligaments with deep fat, septum with orbital fat, and bone.</div>
+   <figure class="fig ai"><button class="im" aria-label="Enlarge image"><img loading="lazy" decoding="async" src="img/ai-block.jpg" width="1500" height="1120" alt="A block cut across the lid-cheek junction. The ORL rises from the orbital rim through the muscle to the skin and draws the groove. The two sides are not the same."></button><figcaption><span class="tag d">AI illustration</span>A block cut across the lid-cheek junction. The ORL rises from the orbital rim through the muscle to the skin and draws the groove. The two sides are not the same.<span class="cr">AI-generated painting (GPT Image 2.6 through Higgsfield), made to this deck’s written brief. Not a published figure. Simplified, not to scale.</span></figcaption></figure>
    <ul class="small">
-    <li>The lid itself has no superficial fat sheet: skin lies directly on muscle there.</li>
-    <li>Medial to the pupil, the deep fat sheet is empty too: muscle sits on bone at the tear trough.</li>
+    <li><b>Cheek side:</b> skin, superficial fat, muscle, SOOF, periosteum, bone. This is where deep filler goes: under the muscle, on the bone.</li>
+    <li><b>Eyelid side:</b> thin skin directly on muscle, then the septum and the orbital fat. No fat sheet under the skin, no SOOF, no bone floor. Not a filler plane.</li>
+    <li>Medial to the pupil the deep fat is missing as well: muscle sits on bone at the tear trough.</li>
    </ul>
   </div>
  </div>
@@ -461,18 +454,14 @@ ol.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25p
  <h2 class="rv" style="--d:1">Where the product goes, on the section</h2>
  <div class="two">
   <div class="rv" style="--d:2">
-   <div class="sagwrap"><div data-sag="filler"></div></div>
-   <p class="small">Own schematic, not to scale. The cannula actually enters laterally and travels medially, out of this plane. Medial vessels and the foramen are projected onto the section.</p>
+   <figure class="fig ai"><button class="im" aria-label="Enlarge image"><img loading="lazy" decoding="async" src="img/ai-filler.jpg" width="1280" height="1608" alt="The same cut with each product in its plane. In real life the cannula enters low and lateral and travels medially, out of this plane. Deposits are drawn far larger than the 0.02 to 0.05 mL used. Vessels are not drawn."></button><figcaption><span class="tag d">AI illustration</span>The same cut with each product in its plane. In real life the cannula enters low and lateral and travels medially, out of this plane. Deposits are drawn far larger than the 0.02 to 0.05 mL used. Vessels are not drawn.<span class="cr">AI-generated painting (GPT Image 2.6 through Higgsfield), made to this deck’s written brief. Not a published figure. Simplified, not to scale.</span></figcaption></figure>
   </div>
   <div class="rv" style="--d:3">
-   <div class="chips" id="ovChips">
-    <button class="chip" data-ov="deep" aria-pressed="true"><i style="background:var(--ha)"></i>Deep HA</button>
-    <button class="chip" data-ov="sup" aria-pressed="false"><i style="background:#7fb6ee"></i>Superficial HA</button>
-    <button class="chip" data-ov="skin" aria-pressed="false"><i style="background:var(--pn)"></i>PN, collagen, stimulator</button>
-    <button class="chip" data-ov="nogo" aria-pressed="false"><i style="background:var(--warn)"></i>No-go zones</button>
-    <button class="chip" data-ov="ves" aria-pressed="false"><i style="background:#3b62c4"></i>Vessels</button>
-   </div>
-   <div id="ovText"></div>
+   <div class="good"><b>Deep HA, the default.</b> On the periosteum or in the SOOF under the muscle, below the ORL. Needle straight to bone, or cannula from a low lateral entry travelling under the muscle. 0.02 to 0.05 mL per deposit.</div>
+   <div class="note"><b>Superficial HA, the exception.</b> Tiny subdermal droplets above the muscle, only after the deep layer is corrected and only in thick, taut skin.</div>
+   <div class="note"><b>PN, collagen, skin booster.</b> Papules in the dermis, or a thin sheet just under it, across the lid skin and groove. Particle stimulators go subdermal by cannula, never into the dermis.</div>
+   <div class="warn"><b>No-go zones.</b> Above the ORL (the septum and orbital fat are behind it), inside the muscle, and at the infraorbital foramen.</div>
+   <div class="warn"><b>Vessels, not shown in the picture.</b> Angular vein inside the muscle. Angular artery above the muscle on the medial side. Infraorbital bundle at the foramen, which opens downward.</div>
   </div>
  </div>
 </section>
@@ -746,9 +735,9 @@ ol.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25p
 <section class="s" data-t="Sources and image credits" data-g="Sources" style="justify-content:flex-start">
  <p class="eyebrow">Sources</p>
  <h2>Sources, image credits and limits</h2>
- <div class="note"><b>Limits of this deck.</b> Anatomy and HA technique come from full-text reviews and studies. Items marked <span style="color:var(--warn)">A</span> were read as abstracts only. The thick-skin rule for superficial HA has no dedicated study. Evidence for PN, collagen and stimulators under the eye is small and mostly uncontrolled. The two drawings marked “own schematic” are simplified and not to scale. The deck has not yet had an independent clinical audit.</div>
+ <div class="note"><b>Limits of this deck.</b> Anatomy and HA technique come from full-text reviews and studies. Items marked <span style="color:var(--warn)">A</span> were read as abstracts only. The thick-skin rule for superficial HA has no dedicated study. Evidence for PN, collagen and stimulators under the eye is small and mostly uncontrolled. The four pictures marked “AI illustration” were generated to a written brief and checked against the sources above by the deck’s builder only; they are simplified, not to scale, and were not part of the independent check. The clinical statements were independently checked once (version 1.1).</div>
  <h3 style="margin-top:14px">Image credits</h3>
- <p class="small">Published figures are reproduced unaltered from open-access articles under the licence shown with each figure, with the original figure number. No patient photographs are used. Figures from reference 7 are licensed CC BY-NC 4.0: non-commercial use only, so do not reuse them in paid courses or advertising.</p>
+ <p class="small">Published figures are reproduced unaltered from open-access articles under the licence shown with each figure, with the original figure number. No patient photographs are used. The pictures marked “AI illustration” are AI-generated paintings (GPT Image 2.6 through Higgsfield), not published figures. Figures from reference 7 are licensed CC BY-NC 4.0: non-commercial use only, so do not reuse them in paid courses or advertising.</p>
  <h3 style="margin-top:14px">References</h3>
  <ol class="refs" id="refs">
 <li id="r1">Bhojani-Lynch T, Berros P, Snozzi P. Optimizing Infraorbital Hollows Treatment With Hyaluronic Acid Fillers: Overview of Anatomy, Injection Techniques, and Product Considerations. <i>Aesthet Surg J Open Forum</i> 2025. <a href="https://doi.org/10.1093/asjof/ojaf069" target="_blank" rel="noopener">doi:10.1093/asjof/ojaf069</a></li>
@@ -808,7 +797,7 @@ ol.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25p
 <li id="r55">Doyon VC, Liu C, Fitzgerald R et al. Update on Blindness From Filler: Review of Prognostic Factors, Management Approaches, and a Century of Published Cases. <i>Aesthet Surg J</i> 2024. <a href="https://doi.org/10.1093/asj/sjae091" target="_blank" rel="noopener">doi:10.1093/asj/sjae091</a> <span class="ao">A</span></li>
 </ol>
 <p class="small"><span style="color:var(--warn)">A</span> = abstract only read. <span style="color:var(--warn)">T</span> = title only seen. Unmarked = full text read.</p>
- <p class="foot">Consult Atlas · หมอเฟิส · Ponthakorn Kaewkanha, MD · Under-eye teaching deck · Version 1.1 · 19 Dec 2026 · clinical statements independently checked once · <a href="../#eyes">Back to the Consult Atlas</a></p>
+ <p class="foot">Consult Atlas · หมอเฟิส · Ponthakorn Kaewkanha, MD · Under-eye teaching deck · Version 1.2 · 19 Dec 2026 · clinical statements independently checked once; AI illustrations added after that check · <a href="../#eyes">Back to the Consult Atlas</a></p>
 </section>
 
 <script>
@@ -881,190 +870,25 @@ var LAY=[
  ['supfat','Superficial fat','Begins at the lid-cheek junction. Absent on the lid and over the tear trough. Product here is visible and holds water.'],
  ['oom','Orbicularis oculi muscle (OOM)','Palpebral part on the lid, orbital part over the rim and cheek. The angular vein runs inside it. Never deposit in the muscle.'],
  ['orl','Orbicularis retaining ligament (ORL)','Ties the periosteum to the dermis through the muscle, just below the rim, and draws the groove. It is the upper limit of injection: stay below it.'],
- ['soof','SOOF (suborbicularis oculi fat)','Deep fat under the muscle, present lateral to the medial limbus. The main plane for deep HA. The prezygomatic space (dashed) lies at its deep surface.'],
+ ['soof','SOOF (suborbicularis oculi fat)','Deep fat under the muscle, present lateral to the medial limbus. The main plane for deep HA. The prezygomatic space lies at its deep surface.'],
  ['septum','Orbital septum','Thin sheet from the rim (arcus marginalis) up into the lid. It holds the orbital fat back. Do not cross it.'],
  ['ofat','Orbital fat','The fat around the globe, behind the septum. It bulges forward as an eye bag. Never a target.'],
  ['bone','Orbital rim and periosteum','Your depth landmark: needle to bone, cannula just above it. The infraorbital foramen opens below the rim on the medial limbus line.']
 ];
-var BD={skin:[318,286,387,290],supfat:[316,455,372,455],oom:[316,510,388,505],orl:[322,354,417,344],soof:[500,500,420,490],septum:[345,232,433,272],ofat:[540,310,0,0],bone:[590,392,441,331]};
-function sagSVG(mode){
-  var s='<svg class="sag" viewBox="300 96 420 520" role="img" aria-label="Schematic sagittal section of the lower eyelid and cheek, from skin to bone">';
-  s+='<rect x="300" y="96" width="420" height="520" rx="6" fill="#fbf7f0"/>';
-  // bone
-  s+='<g data-k="bone"><path d="M438,326 C460,345 490,354 520,350 S700,335 760,332 L760,640 L448,640 C445,580 446,490 442,430 C440,395 432,357 432,338 Q431,330 438,326 Z" fill="var(--bone)" stroke="var(--bone2)" stroke-width="1.5"/>'+
-     '<path d="M700,336 C600,345 520,352 500,351 C470,349 452,338 438,326 Q431,330 432,338 C432,357 440,395 442,430 C446,490 445,580 448,640" fill="none" stroke="#8d7b50" stroke-width="2.4"/>'+
-     '<path d="M441,421 C470,400 520,372 600,350" fill="none" stroke="var(--bone2)" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>'+
-     '<circle cx="441" cy="421" r="4.2" fill="#6d5d3c"/>'+
-     '<text class="lbl" x="456" y="436">Infraorbital foramen</text><text class="lbl" x="560" y="520" style="font-size:14px;fill:#8d7b50">Maxilla</text></g>';
-  // orbital fat
-  s+='<g data-k="ofat"><path d="M470,257 Q382,288 437,327 C460,345 490,354 520,350 S700,335 760,332 L760,96 L560,96 L470,214 Z" fill="var(--ofat)" stroke="#d2b54c" stroke-width="1"/>'+
-     '<g fill="none" stroke="#dcc468" stroke-width="1"><path d="M452,300 q14,-10 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0"/><path d="M470,326 q14,-10 28,0 t28,0 t28,0 t28,0 t28,0 t28,0 t28,0"/><path d="M440,282 q12,-9 24,0 t24,0 t24,0"/></g></g>';
-  // globe
-  s+='<g><circle cx="570" cy="130" r="130" fill="#f5f7fa" stroke="#9fb0c2" stroke-width="1.5"/>'+
-     '<path d="M455,70 Q428,118 452,178" fill="#dfeaf3" stroke="#9fb0c2" stroke-width="1.2" opacity=".9"/>'+
-     '<ellipse cx="478" cy="126" rx="13" ry="40" fill="#e7eef5" stroke="#b3c1cf" stroke-width="1"/>'+
-     '<text class="lbl" x="560" y="170" style="font-size:14px;fill:#7a8b9c">Globe</text></g>';
-  // preseptal loose tissue + conjunctiva
-  s+='<path d="M470,257 Q382,288 437,327 L407,340 C400,326 391,311 394,291 C400,265 438,240 458,218 L464,214 L468,257 Z" fill="#f3e3d6"/>';
-  s+='<path d="M470,214 L474,256 Q478,262 486,256" fill="none" stroke="#d98f8f" stroke-width="1.4"/>';
-  // septum
-  s+='<g data-k="septum"><path d="M437,327 Q382,288 470,257" fill="none" stroke="var(--sept)" stroke-width="3.2" stroke-linecap="round"/></g>';
-  // SOOF
-  s+='<g data-k="soof"><path d="M414,350 C414,375 400,404 393,440 C386,480 384,540 390,640 L448,640 C445,580 446,490 442,430 C440,395 433,362 432,350 Z" fill="var(--soof)" stroke="#c98f2c" stroke-width="1"/>'+
-     '<path d="M426,356 C428,380 434,400 435,430 C438,490 437,580 440,640" fill="none" stroke="#9a6a14" stroke-width="1" stroke-dasharray="4 3"/></g>';
-  // superficial fat
-  s+='<g data-k="supfat"><path d="M407,344 C402,374 375,402 363,441 C353,481 346,540 349,640 L390,640 C384,540 386,480 393,440 C400,402 414,372 414,346 Z" fill="var(--fat)" stroke="var(--fat2)" stroke-width="1"/></g>';
-  // OOM
-  s+='<g data-k="oom"><path d="M458,225 C440,246 409,266 401,292 C398,310 406,326 414,342 C414,372 400,402 393,440 C386,480 384,540 390,640" fill="none" stroke="var(--mus)" stroke-width="11" stroke-linecap="round"/>'+
-     '<path d="M458,225 C440,246 409,266 401,292 C398,310 406,326 414,342 C414,372 400,402 393,440 C386,480 384,540 390,640" fill="none" stroke="var(--mus2)" stroke-width="1" stroke-dasharray="7 5" opacity=".7"/></g>';
-  // ORL
-  s+='<g data-k="orl" stroke="var(--lig)" stroke-width="2.2" stroke-linecap="round"><path d="M434,332 L406,338"/><path d="M432,338 L406,343"/><path d="M432,344 L407,348"/><path d="M432,350 L409,354"/></g>';
-  // skin
-  s+='<g data-k="skin"><path d="M452,212 C430,235 392,262 386,290 C383,312 392,328 398,340 C392,372 362,400 350,440 C340,480 333,540 336,640 L349,640 C346,540 353,481 363,441 C375,402 402,374 407,340 C400,326 391,311 394,291 C400,265 438,240 458,218 Z" fill="var(--skin)" stroke="var(--skin2)" stroke-width="1.2"/>'+
-     '<path d="M452,212 Q461,206 470,213 L464,216 L458,218 Z" fill="var(--skin)" stroke="var(--skin2)" stroke-width="1"/>'+
-     '<path d="M455,210 q-11,-5 -18,-15 M458,209 q-8,-8 -11,-19" fill="none" stroke="#4a3a34" stroke-width="1.2" stroke-linecap="round"/></g>';
-  // tarsus
-  s+='<path d="M464,214 L470,214 L474,256 L468,257 Z" fill="#cfd6dd" stroke="#8c98a5" stroke-width="1"/>';
-  // orientation
-  s+='<text class="lbl" x="308" y="116" style="font-size:11.5px;fill:#6a6e75">← anterior</text><text class="lbl" x="708" y="116" text-anchor="end" style="font-size:11.5px;fill:#6a6e75">posterior →</text>';
-  if(mode!=='hero'){
-    if(mode==='layers')s+='<text class="lbl" x="333" y="333" style="font-size:11.5px">Groove ▸</text>';
-    s+='<text class="lbl" x="352" y="250" style="font-size:11.5px;fill:#6a6e75">Lid</text><text class="lbl" x="306" y="590" style="font-size:11.5px;fill:#6a6e75">Cheek</text>';
-    LAY.forEach(function(l,i){
-      var b=BD[l[0]];if(mode==='filler'&&l[0]==='orl')b=[322,328,417,343];
-      s+='<g data-k="'+l[0]+'" class="bdg"'+(mode==='filler'?' opacity=".6"':'')+'>'+(b[2]?'<path class="ld" d="M'+b[0]+','+b[1]+' L'+b[2]+','+b[3]+'"/><circle cx="'+b[2]+'" cy="'+b[3]+'" r="1.8"/>':'')+'<circle cx="'+b[0]+'" cy="'+b[1]+'" r="10.5"/><text x="'+b[0]+'" y="'+(b[1]+0.5)+'">'+(i+1)+'</text></g>';
-    });
-  }
-  if(mode!=='layers'){
-    var on=mode==='hero'?' class="on"':'';
-    // deep HA
-    s+='<g data-o="deep"'+(mode==='hero'?' class="on"':'')+'><ellipse class="pulse" cx="427" cy="384" rx="7" ry="17" fill="var(--ha)" stroke="#1d4f86" stroke-width="1"/>';
-    if(mode==='filler')s+='<path d="M338,372 L433,386" stroke="#444" stroke-width="1.8"/><rect x="317" y="366" width="22" height="9" rx="2" transform="rotate(8.4 328 370)" fill="#9aa3ad"/><text class="lbl" x="304" y="394" style="font-size:11.5px">Needle to bone</text>'+
-      '<path d="M314,592 L396,528 C412,490 420,430 425,368" fill="none" stroke="#1d4f86" stroke-width="2" stroke-dasharray="6 4"/><circle cx="335" cy="575.5" r="3" fill="#1d4f86"/><text class="lbl" x="452" y="560" style="font-size:11.5px;fill:#1d4f86">Cannula, under the muscle</text>';
-    s+='</g>';
-    // superficial HA
-    s+='<g data-o="sup" fill="#8dc0f2" stroke="#2f7fd6" stroke-width="1"><circle cx="405.5" cy="349" r="2.8"/><circle cx="404.5" cy="361" r="2.8"/><circle cx="401.5" cy="373" r="2.8"/></g>';
-    // PN / collagen
-    s+='<g data-o="skin"'+on+' fill="var(--pn)"><circle cx="431" cy="239" r="2.4"/><circle cx="416" cy="252" r="2.4"/><circle cx="403" cy="266" r="2.4"/><circle cx="394" cy="279" r="2.4"/><circle cx="390" cy="293" r="2.4"/><circle cx="390" cy="307" r="2.4"/><circle cx="393" cy="320" r="2.4"/><circle cx="398" cy="331" r="2.4"/><circle cx="400" cy="352" r="2.4"/><circle cx="394" cy="368" r="2.4"/><circle cx="386" cy="383" r="2.4"/>';
-    if(mode==='filler')s+='<text class="lbl" x="304" y="272" style="font-size:11.5px;fill:var(--pn)">In the dermis</text>';
-    s+='</g>';
-    // no-go
-    s+='<g data-o="nogo" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M470,257 Q382,288 437,327 C460,345 490,354 520,350 L610,343 L610,254 A130,130 0 0 1 492,234 Z" fill="#c0392b" fill-opacity=".2" stroke="none"/><path d="M470,257 Q382,288 437,327 L407,340 C400,326 391,311 394,291 C400,265 438,240 458,218 L468,257 Z" fill="#c0392b" fill-opacity=".14" stroke="none"/><path d="M396,334 L446,322" stroke-dasharray="5 4" stroke-width="2"/>'+
-      '<path d="M419,293 l12,12 m0,-12 l-12,12"/><path d="M391,414 l11,11 m0,-11 l-11,11"/><path d="M436,416 l11,11 m0,-11 l-11,11"/>'+
-      '<text class="lbl" x="446" y="291" style="font-size:11.5px;fill:#a23a2a;stroke:none">Not above the ORL</text><text class="lbl" x="306" y="424" style="font-size:11.5px;fill:#a23a2a;stroke:none">Not in muscle</text></g>';
-    // vessels
-    s+='<g data-o="ves"><circle cx="413" cy="356" r="3.4" fill="#3b62c4" stroke="#fff" stroke-width="1"/><circle cx="404" cy="378" r="2.8" fill="#d23b3b" stroke="#fff" stroke-width="1"/><circle cx="437" cy="418" r="2.6" fill="#d23b3b" stroke="#fff" stroke-width=".8"/><circle cx="437" cy="425" r="2.6" fill="#3b62c4" stroke="#fff" stroke-width=".8"/>'+
-      '<path class="ld" d="M450,374 L416,357" style="stroke:#3b62c4"/><text class="lbl" x="453" y="378" style="font-size:11.5px;fill:#27408a">Angular vein</text>'+
-      '<path class="ld" d="M450,391 L407,379" style="stroke:#d23b3b"/><text class="lbl" x="453" y="395" style="font-size:11.5px;fill:#a22a2a">Angular artery</text>'+
-      '<text class="lbl" x="456" y="452" style="font-size:11.5px;fill:#a22a2a">Infraorbital artery, vein, nerve</text></g>';
-  }
-  return s+'</svg>';
-}
-$$('[data-sag]').forEach(function(el){el.innerHTML=sagSVG(el.dataset.sag)});
-
 /* layer stepper */
-var layList=$('#layList'),laySvg=$('[data-sag=layers] svg'),sel=-1;
+var layList=$('#layList'),sel=-1;
 if(layList){
   layList.innerHTML=LAY.map(function(l,i){return '<li><button class="lay" aria-pressed="false" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span><b>'+l[1]+'</b><small>'+l[2]+'</small></span></button></li>'}).join('');
   var setLay=function(i){
-    sel=i;laySvg.classList.toggle('focus',i>=0);
-    $$('[data-k]',laySvg).forEach(function(g){g.classList.toggle('on',i>=0&&g.dataset.k===LAY[i][0])});
+    sel=i;
     $$('.lay',layList).forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
     $('#layAll').setAttribute('aria-pressed',i<0?'true':'false');
   };
   layList.addEventListener('click',function(e){var b=e.target.closest('.lay');if(b){var i=+b.dataset.i;setLay(i===sel?-1:i)}});
-  laySvg.addEventListener('click',function(e){var g=e.target.closest('[data-k]');if(g){var i=LAY.map(function(l){return l[0]}).indexOf(g.dataset.k);setLay(i===sel?-1:i)}});
   $('#layAll').addEventListener('click',function(){setLay(-1)});
   $('#layNext').addEventListener('click',function(){setLay((sel+1)%LAY.length)});
 }
 
-/* filler overlays */
-var OV={
- deep:['good','<b>Deep HA, the default.</b> On the periosteum or in the SOOF under the muscle, below the ORL. Needle straight to bone, or cannula from a low lateral entry travelling under the muscle. 0.02 to 0.05 mL per deposit.'],
- sup:['note','<b>Superficial HA, the exception.</b> Tiny subdermal droplets above the muscle, only after the deep layer is corrected and only in thick, taut skin.'],
- skin:['note','<b>PN, collagen, skin booster.</b> Papules in the dermis, or a thin sheet just under it, across the lid skin and groove. Particle stimulators go subdermal by cannula, never into the dermis.'],
- nogo:['warn','<b>No-go zones.</b> Above the ORL (the septum and orbital fat are behind it), inside the muscle, and at the infraorbital foramen.'],
- ves:['warn','<b>Vessels.</b> Angular vein inside the muscle. Angular artery above the muscle on the medial side. Infraorbital bundle at the foramen, which opens downward.']
-};
-var ovChips=$('#ovChips'),ovSvg=$('[data-sag=filler] svg'),ovText=$('#ovText');
-if(ovChips){
-  var drawOv=function(){
-    var t='';
-    $$('.chip',ovChips).forEach(function(c){
-      var on=c.getAttribute('aria-pressed')==='true',k=c.dataset.ov;
-      $$('[data-o="'+k+'"]',ovSvg).forEach(function(g){g.classList.toggle('on',on)});
-      if(on)t+='<div class="'+OV[k][0]+'">'+OV[k][1]+'</div>';
-    });
-    ovText.innerHTML=t||'<p class="small">Tap a chip to show where each product goes.</p>';
-  };
-  ovChips.addEventListener('click',function(e){var c=e.target.closest('.chip');if(c){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');drawOv()}});
-  drawOv();
-  ovSvg.parentNode.insertAdjacentHTML('afterend','<p class="small" style="margin:6px 4px 0">1 skin · 2 superficial fat · 3 OOM · 4 ORL · 5 SOOF · 6 septum · 7 orbital fat · 8 bone</p>');
-}
-
-/* ---------- 3D exploded stack ---------- */
-var SHEET='<rect x="1" y="1" width="398" height="298" rx="16" fill="rgba(255,255,255,.07)" stroke="rgba(40,48,60,.28)" stroke-width="1" stroke-dasharray="5 5"/>';
-var EYE='<path d="M113,92 Q190,38 267,88 Q190,130 113,92Z" ';
-var ST=[
- ['Skin','Skin: thin, and the grooves you see are drawn by what lies beneath. Tear trough medially, palpebromalar groove laterally.',
-  '<rect x="1" y="1" width="398" height="298" rx="16" fill="#f1c9b3" stroke="#d9917a"/>'+EYE+'fill="#fff" stroke="#7a5b4f" stroke-width="1.6"/><circle cx="190" cy="86" r="27" fill="#6b4a35"/><circle cx="190" cy="86" r="10" fill="#1b1512"/><circle cx="182" cy="78" r="4" fill="#fff" opacity=".8"/>'+
-  '<path d="M113,92 Q190,38 267,88" fill="none" stroke="#3b2c27" stroke-width="3"/>'+
-  '<path d="M100,122 Q125,172 178,182" fill="none" stroke="#a8644f" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M178,182 Q252,180 292,132" fill="none" stroke="#a8644f" stroke-width="3" stroke-linecap="round" opacity=".5"/>'+
-  '<text x="70" y="206">Tear trough</text><text x="214" y="206">Palpebromalar groove</text><text x="14" y="24" style="font-weight:500">1 Skin</text><text x="14" y="288" style="fill:#7a5b4f">nose side</text><text x="386" y="288" text-anchor="end" style="fill:#7a5b4f">temple side</text>'],
- ['Superficial fat','Superficial fat: begins below the lid-cheek junction and is missing over the lid and the tear trough. The angular artery runs in this plane on the medial side.',
-  SHEET+'<path d="M122,214 Q150,200 182,200 Q256,198 300,150 L386,118 L386,286 L136,286 Q114,252 122,214 Z" fill="#f4d36b" stroke="#d9ae3c" opacity=".95"/>'+
-  '<path d="M96,96 Q102,150 120,188 T142,264" fill="none" stroke="#d23b3b" stroke-width="3" stroke-linecap="round"/>'+
-  '<text x="14" y="292" style="font-weight:500">2 Superficial fat</text><text x="150" y="120" style="fill:#7a6a2a">none on the lid</text><text x="30" y="206" style="fill:#a22a2a">Angular artery</text><text x="230" y="250">Superficial cheek fat</text>'],
- ['Orbicularis oculi','Orbicularis oculi: palpebral part over the lid, orbital part over the rim and cheek. The angular vein runs inside the muscle.',
-  '<path fill-rule="evenodd" d="M24,92 a166,128 0 1,0 332,0 a166,128 0 1,0 -332,0 Z M113,92 Q190,38 267,88 Q190,130 113,92Z" fill="#c8504e" stroke="#8f2f33" opacity=".96" clip-path="inset(0 round 16px)"/>'+
-  '<g fill="none" stroke="#8f2f33" stroke-width="1" opacity=".7"><ellipse cx="190" cy="90" rx="96" ry="52"/><ellipse cx="190" cy="92" rx="118" ry="74"/><ellipse cx="190" cy="92" rx="140" ry="98"/></g>'+
-  '<ellipse cx="190" cy="95" rx="105" ry="80" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>'+
-  '<path d="M95,95 Q100,160 122,202 T152,264" fill="none" stroke="#3b62c4" stroke-width="3.4" stroke-linecap="round"/>'+
-  '<text x="14" y="292" style="font-weight:500">3 Orbicularis oculi</text><text x="150" y="150" style="fill:#fff">palpebral part</text><text x="196" y="208" style="fill:#fff">orbital part</text><text x="20" y="250" style="fill:#27408a">Angular vein</text>'],
- ['Ligaments and deep fat','Ligaments and deep fat: the tear trough ligament medially and the ORL laterally tie the muscle to the rim. Below them lie the medial and lateral SOOF and the deep medial cheek fat. This is the filler layer.',
-  SHEET+'<path d="M170,192 Q220,198 268,180 L274,226 Q222,244 172,238 Z" fill="#f0b54a" stroke="#c98f2c"/><path d="M278,174 Q298,150 302,122 L340,120 Q342,170 322,202 L284,216 Z" fill="#f0b54a" stroke="#c98f2c"/><path d="M112,202 Q140,197 166,200 L170,268 Q140,278 116,264 Z" fill="#f6cf86" stroke="#c98f2c"/>'+
-  '<path d="M88,118 Q100,172 178,180" fill="none" stroke="#2f8f5b" stroke-width="6" stroke-linecap="round"/><path d="M178,180 Q270,182 294,122" fill="none" stroke="#2f8f5b" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M178,180 Q270,182 294,122" fill="none" stroke="#2f8f5b" stroke-width="1.6"/><circle cx="296" cy="116" r="6" fill="#2f8f5b"/>'+
-  '<text x="14" y="292" style="font-weight:500">4 Ligaments and deep fat</text><text x="40" y="150" style="fill:#1f6b42">TTL</text><text x="306" y="114" style="fill:#1f6b42">ORL</text><text x="182" y="220">Medial SOOF</text><text x="300" y="232">Lateral SOOF</text><text x="118" y="240">DMCF</text><text x="60" y="186" style="fill:#a23a2a">no SOOF here</text>'],
- ['Septum and orbital fat','Septum and orbital fat: three fat pads behind the septum, above the rim, separated by the inferior oblique and the arcuate expansion. Out of bounds for filler.',
-  SHEET+'<path d="M98,104 Q190,134 286,104 Q282,172 190,176 Q100,172 98,104 Z" fill="#5d8fc9" fill-opacity=".35" stroke="#5d8fc9" stroke-width="1.6"/>'+
-  '<ellipse cx="130" cy="142" rx="22" ry="16" fill="#f7e39a" stroke="#d2b54c"/><ellipse cx="188" cy="153" rx="30" ry="17" fill="#f7e39a" stroke="#d2b54c"/><ellipse cx="246" cy="141" rx="22" ry="15" fill="#f7e39a" stroke="#d2b54c"/>'+
-  '<path d="M152,172 L164,126" stroke="#8f2f33" stroke-width="3" stroke-linecap="round"/><path d="M220,128 L223,170" stroke="#6a6e75" stroke-width="2.4" stroke-linecap="round"/>'+
-  '<text x="14" y="292" style="font-weight:500">5 Septum and orbital fat</text><text x="100" y="200">medial</text><text x="170" y="200">central</text><text x="232" y="200">lateral</text><text x="120" y="226" style="fill:#8f2f33">inferior oblique</text><text x="226" y="226" style="fill:#6a6e75">arcuate expansion</text>'],
- ['Bone and globe','Bone: the orbital rim, with the infraorbital foramen on the medial limbus line and the zygomaticofacial foramen laterally.',
-  '<rect x="1" y="1" width="398" height="298" rx="16" fill="#ece2cb" stroke="#b9a985"/><ellipse cx="190" cy="95" rx="105" ry="80" fill="#6e5f4c"/><ellipse cx="190" cy="95" rx="105" ry="80" fill="none" stroke="#b9a985" stroke-width="5"/>'+
-  '<circle cx="190" cy="86" r="66" fill="#f5f7fa" stroke="#9fb0c2"/><circle cx="190" cy="86" r="27" fill="#6b4a35"/><circle cx="190" cy="86" r="10" fill="#1b1512"/>'+
-  '<circle cx="168" cy="219" r="5.5" fill="#4d412f"/><circle cx="322" cy="152" r="3.5" fill="#4d412f"/>'+
-  '<text x="14" y="292" style="font-weight:500">6 Bone and globe</text><text x="180" y="224">Infraorbital foramen</text><text x="330" y="170" text-anchor="middle">Zygomaticofacial</text><text x="210" y="270">Maxilla</text><text x="330" y="100">Zygoma</text><text x="150" y="192" style="fill:#fff">orbital rim</text>']
-];
-var stack=$('#stack');
-if(stack){
-  stack.innerHTML=ST.map(function(l,i){return '<svg viewBox="0 0 400 300" style="--i:'+i+'" data-i="'+i+'" aria-label="'+l[0]+'">'+l[2]+'</svg>'}).join('');
-  var lays=$$('svg',stack),chips=$('#stackChips'),note=$('#stackNote'),peel=0,foc=-1,rz=-24,rx=62,gap=56,NOTE0=note.innerHTML;
-  chips.innerHTML=ST.map(function(l,i){return '<button class="chip" aria-pressed="false" data-i="'+i+'">'+(i+1)+' '+l[0]+'</button>'}).join('');
-  var apply=function(){
-    stack.style.setProperty('--gap',gap+'px');stack.style.setProperty('--ty',Math.round(gap*2.5*Math.sin(rx*Math.PI/180))+'px');stack.style.setProperty('--rx',rx+'deg');stack.style.setProperty('--rz',rz+'deg');
-    $('#rGap').value=gap;$('#rRz').value=rz;$('#rRx').value=rx;
-    stack.classList.toggle('focus',foc>=0);
-    var flat=rx<8&&gap<6,top=foc>=0?foc:peel;stack.classList.toggle('flat',flat);stack.style.setProperty('--sc',flat?1.4:1);
-    lays.forEach(function(s,i){s.classList.toggle('off',i<peel);s.classList.toggle('on',i===foc);s.classList.toggle('ctx',flat&&i===5&&top<5);s.classList.toggle('hid',flat&&i!==top&&i!==5)});
-    $$('.chip',chips).forEach(function(c,i){c.setAttribute('aria-pressed',i===foc?'true':'false')});
-    note.innerHTML=foc>=0?ST[foc][1]:(peel?'Removed: '+ST.slice(0,peel).map(function(l){return l[0].toLowerCase()}).join(', ')+'. Now on top: <b>'+ST[peel][0].toLowerCase()+'</b>. '+ST[peel][1]:NOTE0);
-  };
-  chips.addEventListener('click',function(e){var c=e.target.closest('.chip');if(c){var i=+c.dataset.i;foc=foc===i?-1:i;if(foc>=0&&foc<peel)peel=0;apply()}});
-  $('#rGap').addEventListener('input',function(){gap=+this.value;apply()});
-  $('#rRz').addEventListener('input',function(){rz=+this.value;apply()});
-  $('#rRx').addEventListener('input',function(){rx=+this.value;apply()});
-  $('#bFront').addEventListener('click',function(){rx=0;rz=0;gap=0;apply()});
-  $('#b3d').addEventListener('click',function(){rx=62;rz=-24;gap=56;apply()});
-  $('#bPeel').addEventListener('click',function(){peel=(peel+1)%ST.length;foc=-1;apply()});
-  $('#bReset').addEventListener('click',function(){rx=62;rz=-24;gap=56;peel=0;foc=-1;apply()});
-  var stage=$('#stage'),dr=null;
-  stage.addEventListener('pointerdown',function(e){dr={x:e.clientX,y:e.clientY,rz:rz,rx:rx};stack.classList.add('drag');try{stage.setPointerCapture(e.pointerId)}catch(_){}});
-  stage.addEventListener('pointermove',function(e){if(!dr)return;rz=Math.max(-70,Math.min(70,Math.round(dr.rz-(e.clientX-dr.x)*0.4)));if(e.pointerType==='mouse')rx=Math.max(0,Math.min(75,Math.round(dr.rx-(e.clientY-dr.y)*0.35)));apply()});
-  var end=function(){dr=null;stack.classList.remove('drag')};
-  stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);stage.addEventListener('pointerleave',end);
-  apply();
-}
 })();
 
 </script>
