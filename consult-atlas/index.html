@@ -523,6 +523,7 @@ function topic(id){
   var live=[0,1,2,3].filter(function(c){return bd.ch[c].length});
   h+='<nav class="steps" aria-label="chapters">'+[0,1,2,3].map(function(c){return live.indexOf(c)<0?'<span></span>':'<button data-ch="'+c+'"><b>'+(c+1)+'</b><span>'+t.chs[c]+'</span></button>'}).join('')+'</nav>';
   live.forEach(function(c){h+='<section class="chap" id="ch'+c+'"><header><span class="cn">'+(c+1)+'</span><h2>'+t.ch[c]+'</h2></header>'+bd.ch[c].map(function(b,j){return block(b,c+'_'+j)}).join('')+'</section>'});
+  if(id==='eyes'||id==='filler')h+='<a class="note noprint" href="under-eye/" style="display:block;text-decoration:none;color:inherit"><b>'+(lang==='th'?'สำหรับแพทย์: สไลด์กายวิภาคใต้ตาและการฉีดทีละชั้น':'For doctors: under-eye anatomy and injection slides')+' →</b><br><small>'+(lang==='th'?'สไลด์ภาษาอังกฤษ มีภาพผ่าอาจารย์ใหญ่ ไม่ใช่สำหรับผู้รับบริการ':'Teaching deck. Contains cadaver dissection photographs. Not for patients.')+'</small></a>';
   h+='<nav class="pager noprint">'+(i>0?'<button class="btn" data-go="'+IDS[i-1]+'">← '+L().boards[IDS[i-1]].title+'</button>':'<span></span>')+(i<9?'<button class="btn" data-go="'+IDS[i+1]+'">'+L().boards[IDS[i+1]].title+' →</button>':'<span></span>')+'</nav>'+foot();
   main.innerHTML=h;spy();
 }
