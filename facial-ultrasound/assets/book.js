@@ -293,4 +293,90 @@
   window.addEventListener('beforeprint', function () {
     document.querySelectorAll('details.vessel__more').forEach(function (d) { d.setAttribute('open', ''); });
   });
+
+  /* ---------- book layer: closed panels open for a link, reading progress, where you stopped ---------- */
+  function openTo(id) {
+    var el = id && doc.getElementById(id);
+    for (var d = el; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+    return el;
+  }
+  function hashId() { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return location.hash.slice(1); } }
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href').length > 1) openTo(a.getAttribute('href').slice(1));
+  });
+  window.addEventListener('hashchange', function () { var el = openTo(hashId()); if (el) el.scrollIntoView(); });
+  if (location.hash && location.hash !== '#fus-resume') {
+    var hashEl = openTo(hashId());
+    if (hashEl) hashEl.scrollIntoView();
+  }
+  window.addEventListener('beforeprint', function () { $$('details.ref').forEach(function (d) { d.open = true; }); });
+
+  var page = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
+  try { page = decodeURIComponent(page); } catch (e) { /* keep as is */ }
+  if ($('.shell.chapter') && page) {
+    var pbar = $('.progress__bar'), saveT = null, ticking = false;
+    var save = function () {
+      saveT = null;
+      store.set('fus:last', JSON.stringify({ id: page, y: Math.round(window.scrollY || window.pageYOffset || 0), h: root.scrollHeight, at: Date.now() }));
+    };
+    var onScroll = function () {
+      if (!ticking) {
+        ticking = true;
+        var raf = window.requestAnimationFrame ? function (f) { window.requestAnimationFrame(f); } : function (f) { setTimeout(f, 16); };
+        raf(function () {
+          ticking = false;
+          var max = root.scrollHeight - window.innerHeight;
+          var p = max > 0 ? Math.min(1, Math.max(0, (window.scrollY || 0) / max)) : 1;
+          if (pbar) pbar.style.transform = 'scaleX(' + p + ')';
+          if (p > 0.985) store.set('fus:done:' + page, '1');
+        });
+      }
+      if (!saveT) saveT = setTimeout(save, 500);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('pagehide', save);
+    var end = $('.next[data-end]') || $('.pager') || $('.colophon');
+    if (end && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (en) { if (en.isIntersecting) { store.set('fus:done:' + page, '1'); obs.disconnect(); } });
+      }).observe(end);
+    }
+    if (location.hash === '#fus-resume') {
+      var last = null;
+      try { last = JSON.parse(store.get('fus:last') || 'null'); } catch (e) { last = null; }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// in an old browser */ }
+      if (last && last.id === page && last.y > 0) {
+        var go = function () { window.scrollTo(0, last.y); };
+        go();
+        window.addEventListener('load', go);
+      }
+    } else if (!location.hash) {
+      save();
+    }
+    onScroll();
+  }
+
+  /* ---------- contents page: continue reading, chapters read to the end ---------- */
+  var cont = $('[data-continue]');
+  if (cont) {
+    var lastRead = null;
+    try { lastRead = JSON.parse(store.get('fus:last') || 'null'); } catch (e) { lastRead = null; }
+    var row = lastRead && $$('a.tc[data-ch]').filter(function (a) { return a.getAttribute('data-ch') === lastRead.id; })[0];
+    if (row) {
+      cont.setAttribute('href', row.getAttribute('href') + '#fus-resume');
+      $$('[data-start-label]', cont).forEach(function (x) { x.hidden = true; });
+      $$('[data-cont-label]', cont).forEach(function (x) { x.hidden = false; });
+      var t = $('[data-continue-title]', cont), no = $('.tc__no', row);
+      if (t) {
+        var html = '<span class="num">' + (no ? no.textContent : '') + '</span> · ';
+        $$('.tc__title', row).forEach(function (x) { var c = x.cloneNode(true); c.removeAttribute('class'); html += c.outerHTML; });
+        t.innerHTML = html;
+      }
+    }
+  }
+  $$('[data-done-for]').forEach(function (el) {
+    if (store.get('fus:done:' + el.getAttribute('data-done-for'))) el.hidden = false;
+  });
 })();
