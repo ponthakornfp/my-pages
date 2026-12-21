@@ -370,8 +370,8 @@
       $$('[data-cont-label]', cont).forEach(function (x) { x.hidden = false; });
       var t = $('[data-continue-title]', cont), no = $('.tc__no', row);
       if (t) {
-        var html = '<span class="num">' + (no ? no.textContent : '') + '</span> · ';
-        $$('.tc__title', row).forEach(function (x) { var c = x.cloneNode(true); c.removeAttribute('class'); html += c.outerHTML; });
+        var html = '<span class="num">' + (no ? no.textContent : '') + '</span> ';
+        $$('.tc__title', row).forEach(function (x) { var c = x.cloneNode(true); c.classList.remove('tc__title'); html += c.outerHTML; });
         t.innerHTML = html;
       }
     }
